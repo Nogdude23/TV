@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>1970s TV</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Shrikhand&display=swap">
+<style>
+:root{box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);color-scheme:dark}
+*{box-sizing:inherit}
+body{margin:0;background:#5a3520;color:#fdf1d6;font:16px/1.4 "Trebuchet MS",sans-serif}
+main{max-width:640px;margin:auto;padding:12px}
+#set{background:#000;border:10px solid #221710;border-radius:24px;overflow:hidden;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;text-align:center}
+iframe{width:100%;height:100%;border:0}
+#ch{display:flex;gap:6px;margin:10px 0}
+button{flex:1;font:700 1rem Georgia,serif;padding:12px 4px;border:0;border-radius:30px;background:#d9c49a;color:#221710}
+button[aria-pressed=true]{background:#f2a81d;box-shadow:inset 0 0 0 3px #221710}
+h1{font:700 1.3rem Georgia,serif;margin:8px 0 0}
+input{width:100%;accent-color:#f2a81d}
+#out a,li button{display:block;width:100%;padding:11px;margin:6px 0;border-radius:8px;background:#fdf1d6;color:#221710;text-align:left;text-decoration:none;font:16px "Trebuchet MS",sans-serif}
+#list{list-style:none;padding:0}li button[aria-current]{background:#f2a81d;font-weight:700}
+#set{position:relative}#tube{position:absolute;inset:0}#card{position:relative;z-index:1}[hidden]{display:none!important}
+/* 1970s console */
+body{font-family:"Courier Prime",monospace;background:#c9661f repeating-linear-gradient(90deg,transparent 0 44px,#e2a12b 44px 58px,#7a2f16 58px 66px,transparent 66px 110px)}
+main{background:#3d2112;min-height:100vh;box-shadow:0 0 0 6px #241209}
+.cab{background:repeating-linear-gradient(178deg,#7a451f 0 3px,#8d5328 3px 7px,#6a3918 7px 9px);padding:14px;border-radius:18px;box-shadow:inset 0 0 0 3px #c9a45c,0 6px 0 #1d0f07}
+.brand{font:1.5rem "Shrikhand",Georgia,serif;text-align:center;color:#f4dfae;text-shadow:2px 2px #c4501b;margin:0 0 8px}
+#set{border:12px solid #b9b2a0;border-radius:11% / 13%;box-shadow:inset 0 0 0 6px #111,0 0 0 4px #241209;background:#161a18}
+#ch button{aspect-ratio:1;border-radius:50%;padding:0;font:.85rem "Shrikhand",Georgia,serif;background:radial-gradient(circle,#efe9d8 0 45%,#8d877a 48% 58%,#d8d1bf 61%);border:3px solid #241209}
+#ch button[aria-pressed=true]{background:radial-gradient(circle,#ffd15c 0 45%,#a8561c 48% 58%,#f2a81d 61%);box-shadow:none;transform:rotate(-8deg)}
+h1{font:400 1.35rem "Shrikhand",Georgia,serif;color:#f2a81d;text-shadow:2px 2px #7a2f16}
+#snd,#brk,#live,#go{background:#d9822b;border:3px solid #f4dfae;font-family:"Shrikhand",Georgia,serif}
+#out a,li button{font-family:"Courier Prime",monospace;background:#f0ddb0;border-radius:2px;border-left:10px solid #c4501b}
+li button[aria-current]{background:#e2a12b;border-left-color:#5c6b2f}
+li button span{display:inline-block;font-size:.9rem}
+.ex{background:#4c5a24;color:#fdf1d6;padding:1px 8px;border-radius:3px;font-weight:700}
+.rep{color:#7a2f16;font-weight:700}
+select{display:block;width:100%;margin:4px 0 12px;padding:12px;font:700 1rem "Courier Prime",monospace;background:#f0ddb0;color:#221710;border:3px solid #d9822b;border-radius:8px}
+#info{margin-bottom:4px}#yt{margin:0 0 10px;font-size:.85rem;color:#e6cf9c}
+</style></head><body><main>
+<div class="cab"><div class="brand">Color Console</div>
+<div id="set"><div id="tube"><div id="p"></div></div><div id="card"></div></div>
+<div id="ch"></div></div>
+<h1 id="name"></h1><p id="info"></p><p id="yt"></p>
+<button id="snd" style="width:100%;margin-bottom:6px">🔊 Sound on / resume</button>
+<button id="brk" style="width:100%;margin-bottom:6px"></button>
+<div id="out"></div>
+<label>Pick a day<select id="day"></select></label><h1 id="head"></h1><p id="note"></p><p>Tap a show to start it. <span class="ex">✔ exact</span> is the real thing from the listing. Everything else shows its replacement.</p><ul id="list"></ul>
+<label><span id="date"></span> <b id="clock"></b><input id="t" type="range" min="1020" max="1559"></label>
+<button id="live" style="width:100%">Back to my clock</button>
+</main><script src="https://www.youtube.com/iframe_api"></script>
+<script>
+// Each show: [start minute, original listing, [video, video...]]
+// Each video: [label, YouTube id, backup id...]
+//   "=exact ..." means it is the real thing from that night. Any other label is the name of the replacement.
+//   A "~" in front means a standby, played only if the one before it fails or ends early.
+//   Backups are only used if the first upload won't play.
+const SQ1=["Hollywood Squares, 1975","SCA4mUho61E"],SQ2=["Hollywood Squares, 1975 (second episode)","JNRt5mdLmpQ"],
+PRICE=["The Price Is Right, July 8, 1975","1edZf3Hzelo"],
+GRADY1=["Grady, “Be It Ever So Humble” (December 1975)","FKFuHdqFSPk","5cynUFOGQGw"],GRADY2=["Grady, “The Driving Force” (season 1, episode 2)","_qcCKncUxA4"],
+SANFORD=["Sanford and Son, Grady in charge of the house","zIShnVNteRQ","oAY8SoWAvg4"],GRADYBEST=["Sanford and Son, Best of Grady marathon","l5cDiK5TFKg"],
+WSB=["WSB Atlanta 6 p.m. news, March 24, 1975","o-ZPyqt57mg","WW3ynteUTNU"],WBBM=["WBBM Chicago 10 p.m. news, October 23, 1975","fYV23jtEGHc"],
+POPS72=["Evening at Pops, May 1972","L6EXDYVHQbc"],PDQ=["P.D.Q. Bach on Evening at Pops, 1974","ayGw-uJwA4E"],
+SESAME=["Sesame Street, best of season 7 (1975-76)","3QtKU861FgA"],ASCENT=["The Ascent of Man, part 1 (1973)","CH7SJf8BnBI"];
+// ---- News recordings. Newest finds go here ----
+const CBS24=["CBS Evening News, December 24, 1975","32slqcaq4ME"],CBS25=["CBS Evening News, December 25, 1975","pk3v_NSKz10"],
+NBC75=["NBC Nightly News, June 24, 1975","ksFhXFuRblg"],ABC76=["ABC News, January 25, 1976 (partial)","EvJNXOe4aiI"],
+CBSNOV=["CBS Evening News, November 30, 1977","rXv9i1Bp6lA"],CBSDEC=["CBS News, December 2, 1977","Z7_JDC0Eh5c"],
+NBCJAN=["NBC Nightly News, January 10, 1978","-G-3grVR4CU","Y0Tap-BiF9U"],NBCNOV=["NBC Nightly News special edition, November 20, 1977","y1ICRPB4VUY"],
+ABCOCT=["ABC Evening News, October 13, 1977","n0rnfRN9dns"],ABCMAR=["ABC Evening News, March 31, 1978","UT-lJLyS16c"],
+WLS=["WLS Chicago 10 p.m. news, April 15, 1977","Hq2EIaSBAac"],WHO=["WHO Des Moines 6 p.m. news, 1977","zODKmY7Aj1M","TlO2F7nZjLY"],
+TV9=["TV9 Eyewitness News, February 1977","nozgAuNWFKE"],WWL=["WWL New Orleans news, December 22, 1977","5zDVhKBjr3I"],
+PBSNEWS=["MacNeil/Lehrer Report, April 19, 1977","1JkVBTsma5Y"];
+const NEWS75=[CBS25,CBS24,WBBM,NBC75,WSB],NEWS77=[CBSNOV,NBCJAN,ABCOCT,WLS,WHO,TV9,ABCMAR];
+const NYE75={
+NBC:[[1020,"Local programming",[SQ1]],[1050,"Local news",[NBC75,WSB]],[1110,"Grady",[GRADY2]],[1140,"King Orange Jamboree Parade",[["1977 Rose Parade, first 27 minutes","ehmT_kDKwDI"]]],[1230,"Petrocelli: A Deadly Vow",[["=exact episode","APGwGQHWK5k"]]],[1290,"My Wife Next Door",[GRADY1]],[1320,"Local news",[NBC75]],[1350,"The Tonight Show",[["Tonight Show from October 3, 1975","uyh05fMEvfc"]]],[1440,"Tomorrow",[["Tomorrow with Tom Snyder and Zacherley, 1975","miFgtyRL390"],["Tomorrow with Tom Snyder, February 10, 1976","UVdiYWWB4Fo"]]]],
+CBS:[[1020,"Local programming",[PRICE]],[1050,"Local news",[CBS24,WBBM]],[1110,"Good Times",[["Good Times, “The Weekend” (October 1975)","nxh38OLLg4s"]]],[1140,"Tony Orlando and Dawn",[["clip from the same show, air date not confirmed","-pWHazzkXBA"]]],[1200,"Cannon: To Still the Voice",[["Barnaby Jones, “The Black Art of Dying”","8gLKYZ-YH6E"]]],[1260,"The Blue Knight: Odds Against Tomorrow",[["The Blue Knight, 1973 miniseries","FqwsLJK02qM"],["~Barnaby Jones, “Death Leap”","bvOwrSJjNw0"]]],[1320,"Local news",[CBS25]],[1350,"New Year’s Eve with Guy Lombardo",[["clip from the same show, air date not confirmed","aRXkxfdfdPE"]]]],
+ABC:[[1020,"Local programming",[SQ2]],[1050,"Local news",[ABC76,WSB]],[1110,"Sugar Bowl: Alabama vs. Penn State",[["=exact broadcast","Plkj_rHYkYo"]]],[1290,"That’s My Mama",[["That’s My Mama, season 1 premiere","u7Qm4O_4GYM"]]],[1320,"Local news",[WBBM]],[1350,"New Year’s Rockin’ Eve 76",[["=exact broadcast","SGp5Mdnbx7s"],["=exact broadcast","pgKsVYspjR8"]]]],
+ETV:[[1020,"Sesame Street",[SESAME]],[1050,"Local news",[CBS25]],[1080,"Outdoor Nebraska",[["KMTV Omaha tornado footage, May 1975","EkZtmbAR2CI"],["1970s Nebraska commercials","d-tX17w_e4w"]]],[1110,"Beauty and the Beast (puppets)",[["Sesame Street puppet skits, 1975","TgruKkeLswE"],["Sesame Street puppet skits, 1975","tOJ0JpoIM7U"],["Sesame Street puppet skits, 1975","omy9IYBwWhw"]]],[1140,"Skating Spectacular (Holiday on Ice)",[["=exact broadcast","MIA5RmTtBrw"]]],[1200,"Great Performances",[POPS72]],[1290,"Jacob Bronowski",[ASCENT]],[1320,"New Year’s at Pops",[["Evening at Pops, July 4, 1978","l7hMTZ-GhUg"]]],[1395,"Marilyn Maye on Stage",[PDQ]]],
+Local:[[1020,"Bewitched, Brady Bunch or Terrytoons",[SANFORD]],[1050,"Local news",[WSB]],[1080,"The Brady Bunch",[GRADYBEST]],[1110,"Game shows and Andy Griffith",[SQ2,PRICE]],[1140,"Movie: The Red Pony",[["=exact movie","QShVKKuGfSE","jbic_Wdlbg4"]]],[1260,"Movie: Mr. & Mrs. Bo Jo Jones",[["=exact movie","sRBNHwQlRQQ","8AVblteY8sc","j-bYHHMmZ6g"]]],[1290,"Top News of ’75",[CBS24]],[1320,"Local news",[WBBM]],[1350,"Billy Graham’s New Year’s special",[["Billy Graham sermon, Lubbock, 1975","OPVKnrrjTdQ","8uoXn5EOmbg"]]],[1380,"Movie: Curse of the Fly",[["=exact movie","vdX8UIa-MGk","-ip5SUVn1ls","z3h0NCplis8"]]],[1440,"The Bold Ones",[["The Bold Ones: The New Doctors, season 1 (1969-70)","ct8jNBvqCwE"],["~Petrocelli, “Chain of Command” (1975)","NhmGxZTjDTs"]]],[1445,"The FBI",[["Petrocelli, “Terror by the Book” (1975)","cMc5pa-INtM"]]]]};
+
+// ---- 1977 ----
+const CARTER=[1140,"Interview With President Carter",[["Carter’s address to the nation, November 8, 1977","_5ZqpO0pTM8"],["Carter’s “Moral Equivalent of War” speech, April 18, 1977","cHi9IcK3Dxw"]]];
+const BARNEY=["Barney Miller, episode 1 (1975)","YOfWKUO3i-Y"],PWOMAN=["Police Woman, season 2, episode 11","o2GlqhDhYDw","fTmIa45dG1E"],
+BOJO=["Mr. & Mrs. Bo Jo Jones, 1971 movie","sRBNHwQlRQQ","8AVblteY8sc","j-bYHHMmZ6g"],REDPONY=["The Red Pony, 1973 movie","QShVKKuGfSE","jbic_Wdlbg4"],
+FLY=["Curse of the Fly, 1965 movie","vdX8UIa-MGk","-ip5SUVn1ls","z3h0NCplis8"],BLUE=["The Blue Knight, 1973 miniseries","FqwsLJK02qM"],
+CARSON=["Tonight Show from October 3, 1975","uyh05fMEvfc"],POPS78=["Evening at Pops, July 4, 1978","l7hMTZ-GhUg"],
+PET=(t,id)=>["Petrocelli, “"+t+"” (1975)",id];
+// Reruns and local shows on the Lincoln listings
+const BEW=["Bewitched, full episode","N2zQZVUFF14"],GROUCHO=["You Bet Your Life with Groucho Marx, three episodes","e28glNNbWaQ","rWFOe5YpKl4"],
+BILKO=[["Sergeant Bilko clips, 1955","s1Bt2Lwu3Fg"],["Sergeant Bilko clips, 1955","hJOB3H87AHs"],["Sergeant Bilko clips, 1955","E2TF5y9Srzs"],["Sergeant Bilko clips, 1955","ldtn6uqWbYI"]],
+JOKER=["The Joker’s Wild, December 20, 1979","YseICbLM-3c","mIowE_9rSos"],JOKER2=["The Joker’s Wild with Jack Barry, date unknown","COIlTp64PLk","g9RySJI8wHU"],
+CAVETT=["Dick Cavett interviews Bette Davis","8NCyEFeieRI"],FIRE1=["Firing Line with Margaret Thatcher, July 1977","nO44vzTLa7g"],FIRE2=["Firing Line on Rhodesia, March 1977","INO6O9ldZwU"],
+DOUG1=["The Mike Douglas Show, September 1977","PivHdnyAGcc"],DOUG2=["The Mike Douglas Show with the Star Wars cast, July 1977","xPjOm6dd7Io","NcfhRS9jB3w"],
+HEE1=["Hee Haw with Kenny Rogers, 1977","42ctK-iNGJc"],HEE2=["Hee Haw with Charley Pride, 1977","I3LqxL8PtbU"],
+AVENGE=["The Avengers, “The Living Dead” (1967)","6sHdqb0fOvk"],ODD=["Dean Martin’s Roast of The Odd Couple, 1973","HqFK3NtztoE"],
+EMERG=["Documentary about Emergency!","wIlxXGPZeAw"],WONDER=["Wonder Woman, “The Deadly Toys” (1977)","jPboQ6wWFKw","3kcBHdAvrws","akkWRwpVdxo"],
+BARNABY=["Barnaby Jones, “Death Leap”","bvOwrSJjNw0"],NEB=[["KMTV Omaha tornado footage, May 1975","EkZtmbAR2CI"],["1970s Nebraska commercials","d-tX17w_e4w"]],
+SNYDER76=["Tomorrow with Tom Snyder, February 10, 1976","UVdiYWWB4Fo"],SNYDER76B=["Tomorrow with Tom Snyder, “Monsters & the Movies” (June 1976)","c4Pjsw0ELoI"];
+// A fourth value of 1 means "usual": it comes from the Daily Nebraskan listings for the same weekday, December 15 to 21, 1977
+const LN="Local news",MOV="Movie (title not known)",NN="NBC Nightly News",CN="CBS Evening News with Walter Cronkite",AN="ABC Evening News",ML="The MacNeil/Lehrer Report";
+// Same every weekday on channel 41
+const late41=(trek,movie)=>[[1320,"Star Trek",[trek],1],[1380,"The Avengers",[AVENGE],1],[1440,"Sergeant Bilko",BILKO,1],[1470,"You Bet Your Life with Groucho",[GROUCHO],1],[1500,MOV,[movie],1]];
+const DEC28={
+NBC:[[1020,"Bewitched",[BEW],1],[1050,NN,[NBCJAN],1],[1080,LN,[WHO],1],[1110,"The Odd Couple",[ODD],1],CARTER,[1200,"Black Sheep Squadron: The Hawk Flies on Sunday",[["Black Sheep Squadron, episode not identified","af97DgX2y10"]]],[1260,"Police Woman",[PWOMAN]],[1320,LN,[WHO,TV9],1],[1350,"The Tonight Show",[CARSON],1],[1440,"Tomorrow",[SNYDER76],1]],
+CBS:[[1020,"The Mike Douglas Show",[DOUG1],1],[1050,CN,[CBSNOV],1],[1080,LN,[WWL,TV9],1],[1110,"Hee Haw",[HEE1],1],CARTER,[1200,"Movie: Tarantulas: The Deadly Cargo",[["=exact movie","2CwzCZVPA2o","47z3D7gRTbY","X22Rs4YS6EQ"]]],[1320,LN,[TV9,CBSDEC],1],[1350,"CBS Late Movie",[BOJO],1],[1470,LN,[WWL,WLS],1]],
+ABC:[[1020,AN,[ABCOCT],1],[1050,LN,[TV9],1],[1080,"Emergency One",[EMERG,PWOMAN],1],CARTER,[1200,"Charlie’s Angels: Angels in Paradise (rerun)",[["=exact episode, part 2 of 2","nw8gjR1mAvc","mmkRptxAqKU","oh055f0VbF4"]]],[1320,LN,[WLS],1],[1350,"Starsky and Hutch, then Mystery of the Week",[PET("Death Ride","twkQ3UsizYg"),PET("Five Yards of Trouble","aQxXldM2Ino")],1],[1500,LN,[TV9],1]],
+ETV:[[1020,"Sesame Street",[SESAME],1],[1050,"Over Easy",[PDQ],1],[1080,"SUN (State University of Nebraska)",[ASCENT],1],[1110,ML,[PBSNEWS],1],CARTER,[1200,"Dance in America",[POPS72],1],[1290,"UNL ’77",NEB,1],[1320,"The Dick Cavett Show",[CAVETT],1],[1350,"Firing Line",[FIRE1],1],[1410,"ABC Captioned News",[ABCOCT],1]],
+Local:[[1020,"Emergency One",[EMERG,PWOMAN],1],[1050,"The Rookies",[BARNABY],1],[1110,"The Andy Griffith Show",[SANFORD],1],[1140,"The Joker’s Wild",[JOKER],1],[1170,"Hollywood Connection",[SQ1],1],[1200,MOV,[REDPONY],1],...late41(WONDER,FLY)]};
+const DEC29={
+NBC:[[1020,"Bewitched",[BEW],1],[1050,NN,[NBCNOV],1],[1080,LN,[WHO],1],[1110,"The Odd Couple",[ODD],1],[1140,"CHiPs: Pilot (rerun)",[PWOMAN]],[1200,"James at 15: Mrs. Carson",[BOJO]],[1260,"Class of ’65: The Girl Nobody Knew",[PET("A Fallen Idol","OMbJpjcHr_I")]],[1320,LN,[TV9,WHO],1],[1350,"The Tonight Show",[CARSON],1],[1440,"Tomorrow",[SNYDER76B],1]],
+CBS:[[1020,"The Mike Douglas Show",[DOUG2],1],[1050,CN,[CBSDEC,CBSNOV],1],[1080,LN,[TV9],1],[1110,"Thursday Magazine",NEB,1],[1140,"The Waltons: The Hiding Place (rerun)",[REDPONY]],[1200,"Hawaii Five-O: East Wind, Ill Wind",[["Charlie’s Angels in Hawaii, “Angels in Paradise” part 2 (1977)","nw8gjR1mAvc","mmkRptxAqKU","oh055f0VbF4"]]],[1260,"Barnaby Jones: Child of Danger",[["Barnaby Jones, “The Black Art of Dying”","8gLKYZ-YH6E"]]],[1320,LN,[WWL,WLS],1],[1350,"CBS Late Movie: Columbo",[BLUE],1],[1470,LN,[TV9],1]],
+ABC:[[1020,AN,[ABCMAR],1],[1050,LN,[WLS],1],[1080,"Emergency One",[EMERG,BARNABY],1],[1140,"Welcome Back, Kotter",[["Good Times, “The Weekend” (October 1975)","nxh38OLLg4s"]]],[1170,"What’s Happening!!",[SANFORD],1],[1200,"Barney Miller",[BARNEY],1],[1230,"Carter Country: Hail to the Chief (rerun)",[GRADY2]],[1260,"The Redd Foxx Show (rerun)",[["Sanford and Son with Redd Foxx, Best of Grady marathon","l5cDiK5TFKg"]]],[1320,LN,[TV9,ABCOCT],1],[1350,"The Bob Devaney Show",[["1975 Sugar Bowl, Alabama vs. Penn State","Plkj_rHYkYo"]],1],[1380,"Ironside",[PET("Terror on Wheels","XE98wHYeGdQ")],1],[1440,"The F.B.I.",[PET("Terror by the Book","cMc5pa-INtM")],1],[1515,LN,[WLS],1]],
+ETV:[[1020,"Sesame Street",[SESAME],1],[1050,"Over Easy",[PDQ],1],[1080,"SUN: Freehand Sketching",[ASCENT],1],[1110,ML,[PBSNEWS],1],[1140,"Wild World of Animals",[ASCENT],1],[1200,"Farm Digest",NEB,1],[1230,"Public TV programming",[POPS72],1],[1290,"Dateline Nebraska",NEB,1],[1320,"The Dick Cavett Show",[CAVETT],1],[1350,"Evening at Symphony",[POPS78],1]],
+Local:[[1020,"Emergency One",[EMERG,BARNABY],1],[1050,"The Rookies",[PWOMAN],1],[1110,"The Andy Griffith Show",[GRADY1],1],[1140,"The Joker’s Wild",[JOKER2],1],[1170,"Hollywood Connection",[SQ2],1],[1200,MOV,[FLY],1],...late41(WONDER,REDPONY)]};
+const DEC30={
+NBC:[[1020,"Bewitched",[BEW],1],[1050,NN,[NBCJAN],1],[1080,LN,[WHO],1],[1110,"Sha Na Na",[SQ1],1],[1140,"C.P.O. Sharkey",[GRADY1],1],[1170,"Chico and the Man",[SANFORD],1],[1200,"The Rockford Files",[PET("Chain of Command","NhmGxZTjDTs")],1],[1260,"Quincy, M.E.",[PET("Six Strings of Guilt","f_a_wykWwYk")],1],[1320,LN,[WHO,TV9],1],[1350,"The Tonight Show",[CARSON],1],[1440,"The Midnight Special",[["=exact songs from that night’s show (Heart)","ykvgo0XcKxg"],["=exact songs from that night’s show (Heart)","x1v04k1wldk"]]]],
+CBS:[[1020,"The Mike Douglas Show",[DOUG1],1],[1050,CN,[CBSNOV],1],[1080,LN,[WWL,TV9],1],[1110,"Good Times",[["Good Times, “The Weekend” (October 1975)","nxh38OLLg4s"]],1],[1140,"Wonder Woman: The Deadly Toys",[["=exact episode","jPboQ6wWFKw","3kcBHdAvrws","akkWRwpVdxo"]]],[1200,"CBS Friday Night Movie",[BOJO],1],[1320,LN,[TV9,CBSDEC],1],[1350,"CBS Late Movie: M*A*S*H",[BLUE],1],[1500,LN,[WWL,WLS],1]],
+ABC:[[1020,AN,[ABCOCT],1],[1050,LN,[TV9],1],[1080,"Emergency One",[EMERG,PWOMAN],1],[1140,"Donny and Marie",[HEE2],1],[1200,"Gator Bowl: Pittsburgh vs. Clemson",[["=exact game","i-K--arRxFM","wXNQY0m3Fnc"]]],[1380,LN,[WLS],1],[1410,"Baretta",[BARNABY],1],[1480,"Ironside",[PET("Once Upon a Victim","3uJy5YE2XRA")],1]],
+ETV:[[1020,"Sesame Street",[SESAME],1],[1050,"Over Easy",[PDQ],1],[1080,"SUN (State University of Nebraska)",[ASCENT],1],[1110,ML,[PBSNEWS],1],[1140,"Washington Week in Review",[FIRE2],1],[1170,"Wall Street Week",[FIRE1],1],[1200,"Best of Families",[ASCENT],1],[1320,"The Dick Cavett Show",[CAVETT],1],[1350,"Masterpiece Theatre: I, Claudius",[POPS72],1],[1410,"ABC Captioned News",[ABCOCT],1]],
+Local:[[1020,"Emergency One",[EMERG,PWOMAN],1],[1050,"The Rookies",[BARNABY],1],[1110,"The Andy Griffith Show",[GRADY2],1],[1140,"The Joker’s Wild",[JOKER],1],[1170,"Hollywood Connection",[SQ1],1],[1200,MOV,[REDPONY],1],...late41(BLUE,FLY)]};
+// "air" is the real date each day plays live. To add a day, add a schedule above and a line here.
+const DAYS=[
+{id:"1975-12-31",label:"Wednesday, December 31, 1975",air:"",G:NYE75,note:"Shows are from the television chart for that day. Stations are the ones Lincoln, Nebraska received."},
+{id:"1977-12-28",label:"Wednesday, December 28, 1977",air:"2026-12-30",G:DEC28,note:"NBC, CBS and ABC prime time (7:00 to 10:00) is from the published listings for this date. Shows marked “usual” come from the Daily Nebraskan’s Lincoln listings for the same weekday, December 15 to 21, 1977. Local is channel 41, which Lincoln got on cable."},
+{id:"1977-12-29",label:"Thursday, December 29, 1977",air:"2026-12-31",G:DEC29,note:"NBC, CBS and ABC prime time (7:00 to 10:00) is from the published listings for this date. Shows marked “usual” come from the Daily Nebraskan’s Lincoln listings for the same weekday, December 15 to 21, 1977. Local is channel 41, which Lincoln got on cable."},
+{id:"1977-12-30",label:"Friday, December 30, 1977",air:"2027-01-01",G:DEC30,note:"Wonder Woman, the Gator Bowl and The Midnight Special are confirmed for this date; the game’s start time is a guess. Other prime-time shows are the networks’ regular Friday lineup. Shows marked “usual” come from the Daily Nebraskan’s Lincoln listings for the same weekday, December 15 to 21, 1977. Local is channel 41, which Lincoln got on cable."}];
+// A broadcast day runs until 2:00 a.m., then the next one takes over
+function liveDay(){
+ const d=new Date(Date.now()-7200000),k=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+ return DAYS.filter(x=>x.air<=k).pop();
+}
+// What each channel was in Lincoln, Nebraska
+const ST={NBC:["KMTV 3","Omaha"],CBS:["KOLN 10","Lincoln"],ABC:["KETV 7","Omaha"],ETV:["KUON 12","Lincoln"]};
+const sta=()=>c==="Local"&&D.id>"1976"?["Channel 41","Kansas City, on Lincoln cable"]:ST[c];
+const T=title=>title==="Local news"&&ST[c]&&c!=="ETV"?ST[c][0]+" local news":title;
+let picked=null,D=liveDay(),G=D.G;
+
+// Before 5:00, and whenever a replacement runs out early: shuffled
+const FILL=[SQ1,SQ2,PRICE,GRADY1,GRADY2,SANFORD,GRADYBEST,CBS25,WBBM];
+const FILL_ETV=[SESAME,ASCENT,POPS72,PDQ];
+const START=1020,END=1560; // 5:00 p.m. to 2:00 a.m.
+// Closest to December 1975 first: fall 1975, then 1975, then the 1970s
+const ADS=["boBODlmURWk","xM2P2v2FyE0","-5sSO2xfwcw","zgwiC4TT9aM","3MVpB-zsg5o"];
+const ADS_ETV=["d-tX17w_e4w"]; // Nebraska commercials, 1970s
+const ADS77=["wuoVng_RK-A","LQpR_CHHC0A",...ADS]; // late 1976 and 1970s reels first
+const $=id=>document.getElementById(id);
+const wall=()=>{const d=new Date(),x=d.getHours()*3600+d.getMinutes()*60+d.getSeconds();return x<END*60-86400?x+86400:x};
+let c="ABC",live=true,base=0,at=0,t=0,cur="",player,on=false;
+// The clock keeps running even when you jump to another time, so every block ends on schedule
+const nowSec=()=>live?wall():base+(on?(Date.now()-at)/1000:0);
+function jump(min){picked=D;live=false;base=min*60;at=Date.now();cur="";draw()}
+let queue=[],part=0,alt=0,used=0,startedAt=0,end=END,name="",key="",skip={};
+let mode="off",inAds=false,sync=false,adI={},adPos={},adId="",errs=0,bag=[],bagFor="",item=null;
+try{skip=JSON.parse(localStorage.getItem("tv75skip")||"{}")}catch(e){}
+function card(html){$("card").innerHTML=html;$("card").hidden=!html;$("tube").hidden=!!html}
+const clock=m=>{const h=Math.floor(m/60)%24;return(h%12||12)+":"+String(Math.floor(m)%60).padStart(2,"0")};
+const exact=v=>v[0][0]==="=";
+const sk=start=>(D.id==="1975-12-31"?"":D.id)+c+start;
+const names=vs=>[...new Set(vs.filter(v=>v[0][0]!=="~").map(v=>v[0]))].join(", then ");
+function say(text){$("info").textContent=text;$("yt").textContent=""}
+function describe(v){
+ if(mode==="pre")return "Now playing: "+v[0]+". The "+D.label.split(", ").slice(1).join(", ")+" schedule starts at 5:00.";
+ return exact(v)?"✔ "+v[0][1].toUpperCase()+v[0].slice(2)+" from the original listing":name+" (replacement: "+v[0].replace("~","")+")";
+}
+// 8 minutes of show, then a 2 minute break
+function where(){
+ const late=Math.max(0,nowSec()-startedAt);
+ if(skip[key])return {brk:false,pos:late};
+ const r=late%600;
+ return {brk:r>=480,pos:Math.floor(late/600)*480+Math.min(r,480)};
+}
+// Remember how far a long commercial reel got, so the next break picks up there
+function leaveAd(){if(inAds&&adId&&player.getCurrentTime){const s=player.getCurrentTime();if(s>1)adPos[adId]=s}inAds=false}
+function playAd(){
+ const set=c==="ETV"?ADS_ETV:D.id<"1977"?ADS:ADS77,k=c==="ETV"?"ETV":"all";
+ if(errs>=set.length+3){player.stopVideo();card("<p>📺<br>Commercial break</p>");return}
+ adI[k]=((adI[k]??-1)+1)%set.length;adId=set[adI[k]];
+ inAds=true;sync=false;say(c+", commercial break");
+ player.loadVideoById({videoId:adId,startSeconds:adPos[adId]||0});
+}
+function load(v){leaveAd();card("");item=v;say(describe(v));player.loadVideoById(v[1+alt])}
+function playPart(){sync=true;load(queue[part])}
+function playFill(){
+ const src=mode==="fill"&&/news/i.test(name)?(D.id<"1977"?NEWS75:NEWS77):c==="ETV"?FILL_ETV:FILL;
+ if(bagFor!==src||!bag.length){bagFor=src;bag=src.slice();for(let i=bag.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[bag[i],bag[j]]=[bag[j],bag[i]]}
+  if(item&&bag.length>1&&bag[bag.length-1]===item)bag.unshift(bag.pop())}
+ alt=0;sync=false;load(bag.pop());
+}
+// Show ran out before its block did: fill with another show, or commercials if under 10 minutes are left
+function runOut(){
+ if(end*60-nowSec()<600){mode="ads";playAd()}
+ else{mode="fill";playFill()}
+}
+function nextPart(){
+ alt=0;
+ if(mode==="ads"){playAd();return}
+ if(mode==="pre"||mode==="fill"){if(inAds)playFill();else playAd();return}
+ if(inAds){playAd();return}
+ if(++part<queue.length)playPart();else runOut();
+}
+function onState(e){
+ if(mode==="off")return;
+ if(e.data===0){if(inAds){delete adPos[adId];adId=""}nextPart();return}
+ if(e.data!==1)return;
+ errs=0;
+ const d=player.getVideoData&&player.getVideoData();
+ $("yt").textContent=!inAds&&d&&d.title?"YouTube title: "+d.title:"";
+ if(!sync)return;
+ // Jump to where the broadcast would be right now
+ const len=player.getDuration();if(!len)return;
+ sync=false;
+ const late=where().pos-used;
+ if(late<len-2){if(late>2)player.seekTo(late,true)}
+ else{used+=len;nextPart()}
+}
+function onError(){
+ if(mode==="off")return;
+ errs++;
+ if(inAds){delete adPos[adId];adId="";
+  if((mode==="pre"||mode==="fill")&&errs<12)playFill();else playAd();return}
+ if(item&&item[1+alt+1]){alt++;load(item);return}
+ if(errs>=12){player.stopVideo();card("<p>📺<br>Please stand by</p>");return}
+ if(mode==="pre"||mode==="fill"){alt=0;playFill()}else nextPart();
+}
+// Cut to commercials and back, on the clock
+function breaks(){
+ if(!on||mode!=="show")return;
+ const w=where();
+ if(w.brk&&!inAds)playAd();
+ else if(!w.brk&&inAds)playPart();
+}
+function turnOn(){
+ if(!window.YT||!YT.Player){$("card").innerHTML="<p>Still warming up. Tap again in a moment.</p><button id=\"go\">▶ Turn on</button>";$("go").onclick=turnOn;return}
+ card("");
+ player=new YT.Player("p",{width:"100%",height:"100%",playerVars:{autoplay:1,playsinline:1},events:{
+  onReady:()=>{on=true;at=Date.now();cur="";draw()},onStateChange:onState,onError}});
+}
+function drawList(start){
+ const k=D.id+c+start;if($("list").dataset.k===k)return;
+ $("list").dataset.k=k;$("list").innerHTML="";
+ G[c].forEach(([m,title,vs,usual])=>{
+  const li=document.createElement("li"),b=document.createElement("button");
+  b.textContent=clock(m)+"  "+T(title)+(usual?" (usual)":"");
+  if(vs){
+   const s=document.createElement("span"),ex=vs.every(exact);
+   s.className=ex?"ex":"rep";s.textContent=ex?"✔ "+vs[0][0].slice(1):"(replacement: "+names(vs)+")";
+   b.append(" ",s);
+  }
+  if(m===start)b.setAttribute("aria-current","true");
+  b.onclick=()=>{jump(m);scrollTo(0,0)};
+  li.append(b);$("list").append(li);
+ });
+}
+function showDay(){
+ D=picked||liveDay();G=D.G;if(!G[c])c="ABC";
+ if($("ch").dataset.k!==D.id){
+  $("ch").dataset.k=D.id;$("ch").innerHTML="";
+  Object.keys(G).forEach(n=>{const b=document.createElement("button");b.textContent=n;b.onclick=()=>{c=n;draw()};$("ch").append(b)});
+  $("date").textContent=D.label+",";$("note").textContent=D.note;
+ }
+ const tonight=liveDay().id;
+ if($("day").dataset.k!==tonight){
+  $("day").dataset.k=tonight;$("day").innerHTML="";
+  DAYS.forEach(x=>$("day").append(new Option(x.label+(x.id===tonight?" (on now)":""),x.id)));
+ }
+ if(document.activeElement!==$("day"))$("day").value=D.id;
+}
+function draw(){
+ showDay();
+ if(!live&&nowSec()>=END*60)live=true;
+ t=Math.floor(nowSec()/60);
+ const pre=t<START,s=pre?null:G[c].filter(x=>x[0]<=t).pop();
+ const [start,title,vs]=s||[pre?0:START,pre?"Local shows and game shows":"Nothing listed yet"];
+ $("clock").textContent=clock(t)+(Math.floor(t/60)%24<12?" a.m.":" p.m.");
+ if(document.activeElement!==$("t")||live||on)$("t").value=Math.max(t,START);
+ $("name").textContent=T(title);
+ [...$("ch").children].forEach(b=>b.setAttribute("aria-pressed",b.textContent===c));
+ $("head").textContent=c+" lineup"+(sta()?": "+sta().join(", "):"");
+ drawList(start);
+ const out=(vs||[]).map((v,i)=>`<a target="_blank" rel="noopener" href="https://youtu.be/${v[1]}">Won’t play? Open in YouTube${vs.length>1?", part "+(i+1):""}</a>`).join("");
+ if($("out").dataset.k!==D.id+c+start){$("out").dataset.k=D.id+c+start;$("out").innerHTML=out}
+ $("brk").textContent=skip[sk(start)]?"Add commercial breaks to this show":"This upload already has ads: no extra breaks";
+ $("brk").hidden=!vs;
+ const sig=D.id+c+start+live+on;
+ if(sig===cur){breaks();return}cur=sig;
+ // New block: whatever was playing stops here
+ if(on)leaveAd();
+ const nx=G[c].find(x=>x[0]>t);
+ name=T(title);key=sk(start);queue=vs||[];part=alt=used=errs=0;startedAt=start*60;end=nx?nx[0]:END;
+ mode=pre?"pre":vs?"show":title==="Nothing listed yet"?"ads":"off";
+ say(pre?"On until the "+D.label+" schedule starts at 5:00.":vs?describe(vs[0]):mode==="ads"?c+", commercials until "+clock(end):"Off the air");
+ if(!on){card('<button id="go" style="padding:14px 24px">▶ Turn on</button>');$("go").onclick=turnOn;return}
+ if(mode==="off"){player.stopVideo();card("<p>📺<br>"+title+"</p>");return}
+ card("");
+ if(mode==="pre")playFill();
+ else if(mode==="ads"||where().brk)playAd();
+ else playPart();
+}
+$("snd").onclick=()=>{if(on){player.unMute();player.playVideo()}};
+$("brk").onclick=()=>{skip[key]=!skip[key];try{localStorage.setItem("tv75skip",JSON.stringify(skip))}catch(e){}cur="";draw()};
+$("day").onchange=e=>{const x=DAYS.find(d=>d.id===e.target.value);e.target.blur();picked=x.id===liveDay().id?null:x;draw()};
+$("t").oninput=e=>{$("clock").textContent=clock(+e.target.value)};
+$("t").onchange=e=>jump(+e.target.value);
+$("live").onclick=()=>{live=true;picked=null;cur="";draw()};
+draw();setInterval(draw,1000);
+</script></body></html>
