@@ -1,0 +1,1359 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>1970s TV</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Shrikhand&display=swap">
+<style>
+:root{box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);color-scheme:dark}
+*{box-sizing:inherit}
+body{margin:0;background:#5a3520;color:#fdf1d6;font:16px/1.4 "Trebuchet MS",sans-serif}
+main{max-width:640px;margin:auto;padding:12px}
+#set{background:#000;border:10px solid #221710;border-radius:24px;overflow:hidden;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;text-align:center}
+iframe{width:100%;height:100%;border:0}
+#ch{display:flex;gap:6px;margin:10px 0}
+button{flex:1;font:700 1rem Georgia,serif;padding:12px 4px;border:0;border-radius:30px;background:#d9c49a;color:#221710}
+button[aria-pressed=true]{background:#f2a81d;box-shadow:inset 0 0 0 3px #221710}
+h1{font:700 1.3rem Georgia,serif;margin:8px 0 0}
+input{width:100%;accent-color:#f2a81d}
+#out a,li button{display:block;width:100%;padding:11px;margin:6px 0;border-radius:8px;background:#fdf1d6;color:#221710;text-align:left;text-decoration:none;font:16px "Trebuchet MS",sans-serif}
+#list{list-style:none;padding:0}li button[aria-current]{background:#f2a81d;font-weight:700}
+#set{position:relative}#tube{position:absolute;inset:0}#card{position:relative;z-index:1}[hidden]{display:none!important}
+/* 1970s console */
+body{font-family:"Courier Prime",monospace;background:#c9661f repeating-linear-gradient(90deg,transparent 0 44px,#e2a12b 44px 58px,#7a2f16 58px 66px,transparent 66px 110px)}
+main{background:#3d2112;min-height:100vh;box-shadow:0 0 0 6px #241209}
+.cab{background:repeating-linear-gradient(178deg,#7a451f 0 3px,#8d5328 3px 7px,#6a3918 7px 9px);padding:14px;border-radius:18px;box-shadow:inset 0 0 0 3px #c9a45c,0 6px 0 #1d0f07}
+.brand{font:1.5rem "Shrikhand",Georgia,serif;text-align:center;color:#f4dfae;text-shadow:2px 2px #c4501b;margin:0 0 8px}
+#set{border:12px solid #b9b2a0;border-radius:11% / 13%;box-shadow:inset 0 0 0 6px #111,0 0 0 4px #241209;background:#161a18}
+#ch button{aspect-ratio:1;border-radius:50%;padding:0;font:.85rem "Shrikhand",Georgia,serif;background:radial-gradient(circle,#efe9d8 0 45%,#8d877a 48% 58%,#d8d1bf 61%);border:3px solid #241209}
+#ch button[aria-pressed=true]{background:radial-gradient(circle,#ffd15c 0 45%,#a8561c 48% 58%,#f2a81d 61%);box-shadow:none;transform:rotate(-8deg)}
+h1{font:400 1.35rem "Shrikhand",Georgia,serif;color:#f2a81d;text-shadow:2px 2px #7a2f16}
+#snd,#brk,#live,#go{background:#d9822b;border:3px solid #f4dfae;font-family:"Shrikhand",Georgia,serif}
+#out a,li button{font-family:"Courier Prime",monospace;background:#f0ddb0;border-radius:2px;border-left:10px solid #c4501b}
+li button[aria-current]{background:#e2a12b;border-left-color:#5c6b2f}
+li button span{display:inline-block;font-size:.9rem}
+.ex{background:#4c5a24;color:#fdf1d6;padding:1px 8px;border-radius:3px;font-weight:700}
+.rep{color:#7a2f16;font-weight:700}
+select{display:block;width:100%;margin:4px 0 12px;padding:12px;font:700 1rem "Courier Prime",monospace;background:#f0ddb0;color:#221710;border:3px solid #d9822b;border-radius:8px}
+#info{margin-bottom:4px}#yt{margin:0 0 10px;font-size:.85rem;color:#e6cf9c}
+/* walnut TV cabinet, easy on a CRT */
+body{background:#4a2d1b url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22900%22%20height%3D%22600%22%3E%3Cfilter%20id%3D%22g%22%20x%3D%220%22%20y%3D%220%22%20width%3D%22100%25%22%20height%3D%22100%25%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.0022%20.035%22%20numOctaves%3D%223%22%20seed%3D%224%22%20stitchTiles%3D%22stitch%22/%3E%3CfeColorMatrix%20values%3D%220%200%200%200%200.12%200%200%200%200%200.06%200%200%200%200%20.03%201.9%200%200%200%20-.62%22/%3E%3C/filter%3E%3Crect%20width%3D%22900%22%20height%3D%22600%22%20filter%3D%22url%28%23g%29%22/%3E%3C/svg%3E")}
+main{background:#2a190f;box-shadow:0 0 0 6px #1a0f08}
+.cab{background:#6a4329 url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22900%22%20height%3D%22600%22%3E%3Cfilter%20id%3D%22g%22%20x%3D%220%22%20y%3D%220%22%20width%3D%22100%25%22%20height%3D%22100%25%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.0022%20.035%22%20numOctaves%3D%223%22%20seed%3D%229%22%20stitchTiles%3D%22stitch%22/%3E%3CfeColorMatrix%20values%3D%220%200%200%200%200.2%200%200%200%200%200.11%200%200%200%200%20.03%201.9%200%200%200%20-.62%22/%3E%3C/filter%3E%3Crect%20width%3D%22900%22%20height%3D%22600%22%20filter%3D%22url%28%23g%29%22/%3E%3C/svg%3E");box-shadow:inset 0 0 0 3px #a08454,0 6px 0 #140b06}
+.brand{color:#ead9b0;text-shadow:2px 2px #1a0f08}
+h1{color:#ead9b0;text-shadow:2px 2px #1a0f08}
+#ch button[aria-pressed=true]{background:radial-gradient(circle,#fff3cf 0 45%,#4a2d1b 48% 58%,#c9ab72 61%)}
+#snd,#brk,#live,#go{background:#5b3a24;color:#f4e6c4;border-color:#a08454}
+#out a,li button{background:#d9c8a0;border-left-color:#5b3a24}
+li button[aria-current]{background:#f4e6c4;border-left-color:#5c6b2f}
+.rep{color:#5a2c17}
+select{background:#d9c8a0;border-color:#a08454}
+input{accent-color:#c9ab72}
+#vid{position:absolute;inset:0;width:100%;height:100%;background:#000;object-fit:contain}
+.tag{display:inline-block;font:700 .78rem "Courier Prime",monospace;padding:1px 7px;border-radius:3px;margin:2px 0}
+.s-verified,.f-exact{background:#4c5a24;color:#fdf1d6}.s-estimated,.f-same{background:#7a5a2c;color:#fff6df}.s-unknown,.f-sub,.f-none{background:#4b4038;color:#f0e4cc}
+#acc{margin:0 0 6px}#problems{border:3px solid #a08454;padding:8px;font-size:.85rem}#card .call{font-size:1.6em}
+</style></head><body><main>
+<div class="cab"><div class="brand">Color Console</div>
+<div id="set"><div id="tube"><div id="p"></div><video id="vid" playsinline hidden></video></div><div id="card"></div></div>
+<div id="ch"></div></div>
+<h1 id="name"></h1><p id="info"></p><p id="acc"></p><p id="yt"></p>
+<button id="snd" style="width:100%;margin-bottom:6px">🔊 Sound on / resume</button>
+<button id="brk" style="width:100%;margin-bottom:6px"></button>
+<div id="out"></div>
+<label>Pick a day<select id="day"></select></label><h1 id="head"></h1><p id="note"></p><p>Tap a show to start it. Each one shows two things: how sure the <b>listing</b> is, and what the <b>footage</b> is.</p><ul id="list"></ul>
+<label><span id="date"></span> <b id="clock"></b><input id="t" type="range" min="720" max="1559"></label>
+<p id="problems" hidden></p><button id="live" style="width:100%">Back to my clock</button>
+</main><script src="https://www.youtube.com/iframe_api"></script>
+<script type="text/plain" id="builtin-listings">
+# UPDATED 2026-12-29.3
+# TELEVISION LISTINGS
+#
+# HOW TO ADD A DAY
+#   DAY 1978-01-04                     the date (one block can cover several: DAY 1978-01-04, 1978-01-05)
+#   SOURCE Lincoln Journal Star        where the listing came from
+#   6:00 (3,10) News                   time, channel numbers in brackets, program
+#   7:00 (7) Eight Is Enough: Episode  put the episode name after a colon and a space
+# The channel numbers are the ones in the Lincoln paper. Channels the TV does not have are skipped,
+# so you can copy every line. Our channels: 3 NBC, 10 CBS, 7 ABC, 12 ETV, 41 Local.
+# Times run in order from noon. For morning programs, put MORNING on its own line first, then AFTERNOON.
+#
+# MARKS (all optional)
+#   ~ before the program     schedule is an estimate, not a verified listing
+#   ? before the program     what aired is unknown
+#   * before the program     one-time special: never reused when estimating another day
+#   [90] at the end          length in minutes, if something else does not follow right away
+#   > id + id at the end     play these videos (YouTube id, ia:NAME or a link; they must be in videos.txt)
+#   PARTIAL under DAY        only some of the day is known. A line like "10:00 (3) ..." means
+#                            "from here on, estimate from a nearby listing"
+# A line can also go under a channel heading (NBC, CBS, ABC, ETV, LOCAL) without a channel number.
+# Dates with no listing are estimated by themselves from the closest listed day with the same weekday.
+
+DAY 1975-12-31
+SOURCE The television chart for that day
+NBC
+5:00 Local programming > SCA4mUho61E
+5:30 Local news > ksFhXFuRblg + o-ZPyqt57mg
+6:30 Grady > _qcCKncUxA4
+7:00 * King Orange Jamboree Parade > ehmT_kDKwDI
+8:30 Petrocelli: A Deadly Vow
+9:30 * My Wife Next Door > FKFuHdqFSPk
+10:00 Local news > ksFhXFuRblg
+10:30 The Tonight Show
+12:00 Tomorrow
+CBS
+5:00 Local programming > 1edZf3Hzelo
+5:30 Local news > 32slqcaq4ME + fYV23jtEGHc
+6:30 Good Times
+7:00 Tony Orlando and Dawn
+8:00 Cannon: To Still the Voice > 8gLKYZ-YH6E
+9:00 The Blue Knight: Odds Against Tomorrow > FqwsLJK02qM
+10:00 Local news > pk3v_NSKz10
+10:30 * New Year’s Eve with Guy Lombardo
+ABC
+5:00 Local programming > JNRt5mdLmpQ
+5:30 Local news > EvJNXOe4aiI + o-ZPyqt57mg
+6:30 * Sugar Bowl: Alabama vs. Penn State
+9:30 That’s My Mama
+10:00 Local news > fYV23jtEGHc
+10:30 * New Year’s Rockin’ Eve 76
+ETV
+5:00 Sesame Street
+5:30 Local news > pk3v_NSKz10
+6:00 Outdoor Nebraska > EkZtmbAR2CI + d-tX17w_e4w
+6:30 Beauty and the Beast (puppets) > TgruKkeLswE + tOJ0JpoIM7U + omy9IYBwWhw
+7:00 * Skating Spectacular: Holiday on Ice
+8:00 Great Performances > L6EXDYVHQbc
+9:30 Jacob Bronowski > CH7SJf8BnBI
+10:00 * New Year’s at Pops > ayGw-uJwA4E
+11:15 Marilyn Maye on Stage > V9Ljp5wzC9M
+LOCAL
+5:00 Bewitched, Brady Bunch or Terrytoons > zIShnVNteRQ
+5:30 Local news > o-ZPyqt57mg
+6:00 The Brady Bunch > l5cDiK5TFKg
+6:30 Game shows and Andy Griffith > Br7JUqTy48g + JNRt5mdLmpQ
+7:00 Movie: The Red Pony
+9:00 Movie: Mr. & Mrs. Bo Jo Jones
+9:30 * Top News of ’75 > 32slqcaq4ME
+10:00 Local news > fYV23jtEGHc
+10:30 * Billy Graham’s New Year’s special > OPVKnrrjTdQ
+11:00 Movie: Curse of the Fly
+12:00 The Bold Ones > ct8jNBvqCwE
+12:05 The FBI > cMc5pa-INtM
+
+# ---------------------------------------------------------------
+# Daily Nebraskan, Ad Lib supplement, December 15 to 21, 1977.
+# These seven full days are also what other dates are estimated from.
+# ---------------------------------------------------------------
+DAY 1977-12-15, 1977-12-16, 1977-12-19, 1977-12-20, 1977-12-21
+SOURCE Daily Nebraskan, December 15, 1977
+12:00 (3,5,6,10) Local news
+12:00 (7) All My Children
+12:00 (12) Sesame Street
+12:00 (41) The Gong Show
+12:30 (3,5) Days of Our Lives
+12:30 (6,10) As the World Turns
+12:30 (41) The Dick Van Dyke Show
+1:00 (4,7) The $20,000 Pyramid
+1:00 (12) In-School Programming
+1:00 (41) The Lucy Show
+1:30 (3,5) The Doctors
+1:30 (4,7) One Life to Live
+1:30 (6,10) Guiding Light
+1:30 (41) The Beverly Hillbillies
+2:00 (3,5) Another World
+2:00 (41) Marcus Welby
+2:15 (4,7) General Hospital
+2:30 (6,10) All in the Family
+3:00 (3,5) For Richer, For Poorer
+3:00 (4,7) The Edge of Night
+3:00 (6,10) Tattletales
+3:00 (41) The Mickey Mouse Club
+3:30 (3) The Flintstones
+3:30 (7) The Three Stooges
+3:30 (10) Kalamity Kate’s Cartoons
+3:30 (12) The Electric Company
+3:30 (41) Tom and Jerry
+4:00 (3,41) Gilligan’s Island
+4:00 (7) The Brady Bunch
+4:00 (10) The Mike Douglas Show
+4:00 (12) Mister Rogers
+4:30 (3) My Three Sons
+4:30 (7) Adam 12
+4:30 (12) Sesame Street
+4:30 (41) Emergency One
+5:00 (3) Bewitched
+5:00 (4,7) ABC Evening News
+5:30 (3,5) NBC Nightly News
+5:30 (6,10) CBS Evening News
+5:30 (7) Local news
+5:30 (12) Over Easy
+5:30 (41) The Rookies
+
+DAY 1977-12-15
+6:00 (3,4,5,6,10) Local news
+6:00 (7) Emergency One
+6:00 (12) SUN: Freehand Sketching
+6:30 (3) The Odd Couple
+6:30 (10) Thursday Magazine
+6:30 (12) The MacNeil/Lehrer Report
+6:30 (41) The Andy Griffith Show
+7:00 (3,5) * Doug Henning’s World of Magic
+7:00 (4,7) Welcome Back, Kotter
+7:00 (6,10) The Waltons
+7:00 (12) Wild World of Animals: Peaceable Lion
+7:00 (41) The Joker’s Wild
+7:30 (4,7) What’s Happening!!
+7:30 (41) Hollywood Connection
+8:00 (3,5) James at 15
+8:00 (4,7) Barney Miller
+8:00 (12) Farm Digest
+8:00 (41) Movie: We’re No Angels
+8:30 (4,7) Carter Country
+8:30 (12) * Cornhusker Football Special
+9:00 (3,5) What Really Happened to the Class of ’65
+9:00 (4,7) The Redd Foxx Show
+9:00 (6,10) Barnaby Jones
+9:30 (12) Dateline Nebraska
+10:00 (2,3,4,5,6,7,10) Local news
+10:00 (12) The Dick Cavett Show: Thomas Hoving
+10:00 (41) Star Trek: The Ultimate Computer
+10:30 (3,5) The Tonight Show: Rodney Dangerfield, George Peppard
+10:30 (7) The Bob Devaney Show
+10:30 (10) CBS Late Movie: Columbo
+10:30 (12) Evening at Symphony [90]
+11:00 (7) Ironside
+11:00 (41) The Avengers
+12:00 (3,5) Tomorrow: Ray Bolger, Jack Haley Sr. [60]
+12:00 (7) The F.B.I.
+12:00 (41) Sergeant Bilko
+12:30 (10) Local news [30]
+12:30 (41) You Bet Your Life
+1:00 (7) The Answer Is Love
+1:00 (41) Movie: We’re No Angels
+1:15 (7) Local news
+
+DAY 1977-12-16
+6:00 (3,10) ~ Local news
+6:00 (7) ~ Emergency One
+6:00 (12) ~ SUN
+6:30 (3) Sha Na Na
+6:30 (10) Good Times
+6:30 (12) The MacNeil/Lehrer Report
+6:30 (41) The Andy Griffith Show
+7:00 (3,5) * Hallmark Hall of Fame: Have I Got a Christmas for You
+7:00 (4,7) Donny and Marie
+7:00 (6,10) * The Nutcracker
+7:00 (12) Washington Week in Review
+7:00 (41) The Joker’s Wild
+7:30 (41) ? Not in the paper’s listing
+7:30 (12) Wall Street Week
+8:00 (3,5) The Rockford Files
+8:00 (4,7,41) * National Rodeo Finals
+8:00 (12) Best of Families
+8:30 (6,10) * The House Without a Christmas Tree
+9:00 (3,5) Quincy, M.E.
+10:00 (2,3,4,5,6,7,10) Local news
+10:00 (12) The Dick Cavett Show: Eleanor Clark
+10:00 (41) Star Trek: The Omega Glory
+10:30 (3,5) The Tonight Show: Bob Hope
+10:30 (7) Baretta: Don’t Kill the Sparrows
+10:30 (10) CBS Late Movie: M*A*S*H
+10:30 (12) Masterpiece Theatre: I, Claudius
+11:00 (41) The Avengers
+11:30 (12) ABC Captioned News [30]
+11:40 (7) Ironside
+12:00 (3,5) The Midnight Special: Lou Rawls, host
+12:00 (41) Sergeant Bilko
+12:30 (41) You Bet Your Life
+12:55 (7) Local news
+1:00 (10) Local news
+1:00 (41) Movie: Whistling in Brooklyn
+
+DAY 1977-12-17
+SOURCE Daily Nebraskan, December 15, 1977
+12:00 (3) Expressions
+12:00 (4,7) American Bandstand
+12:00 (6,10) * NFL Football: Rams vs. Redskins
+12:00 (12) Farm Digest
+12:00 (41) The Three Stooges
+12:30 (3) Hiring Line
+12:30 (7) Insight
+12:30 (12) Parent Effectiveness
+1:00 (3) The Partridge Family
+1:00 (7) Movie: Going My Way
+1:00 (12) SUN: It’s Everybody’s Business
+1:00 (41) Movie: Viva Zapata
+1:30 (3) That Nashville Music
+1:30 (12) SUN: The Home Gardener
+2:00 (3) Star Trek
+2:00 (12) SUN: The Home Gardener
+2:30 (10) The Lone Ranger
+2:30 (12) Rebop
+3:00 (3,5) * NFL Football: Dolphins vs. Bills
+3:00 (6,10) CBS Sports Spectacular
+3:00 (12) Nova: The Red Planet
+3:00 (41) Gunsmoke
+3:30 (7) Under the Influence
+4:00 (7) Wide World of Sports
+4:00 (12) Best of Families
+4:00 (41) Wagon Train
+5:00 (10) That Nashville Music
+5:00 (12) Washington Week in Review
+5:30 (4,7) ABC Evening News
+5:30 (6,10) CBS Evening News
+5:30 (12) Wall Street Week
+5:30 (41) That Nashville Music
+6:00 (3) The Lawrence Welk Show
+6:00 (5,6,7,10) Local news
+6:00 (12) Black Perspective on the News
+6:00 (41) Emergency One
+6:30 (7) * A Christmas Story
+6:30 (10) The Honeymooners
+6:30 (12) Montage: Right Out of the Blue
+6:30 (41) * The Night Before Christmas
+7:00 (3,5) The Bionic Woman
+7:00 (4,7) Tabitha
+7:00 (6,10) The Bob Newhart Show
+7:00 (12) Lowell Thomas Remembers
+7:00 (41) * The Night the Animals Talked
+7:30 (4,7) Operation Petticoat
+7:30 (6,10) We’ve Got Each Other
+7:30 (12) Once Upon a Classic: Robin Hood
+7:30 (41) * NBA Basketball: Kansas City Kings vs. New Orleans Jazz
+8:00 (3,5) NBC Saturday Night at the Movies: The Incredible Rocky Mountain Race
+8:00 (4,7) * NFL Football: Vikings vs. Lions
+8:00 (6,10) The Jeffersons
+8:00 (12) Movie: Caesar and Cleopatra
+8:30 (6,10) The Tony Randall Show
+9:00 (6,10) Kojak
+10:00 (2,3,6,10) Local news
+10:00 (12) Monty Python’s Flying Circus
+10:00 (41) Doctor in the House
+10:30 (3,5) Saturday Night Live
+10:30 (10) CBS Late Movie: The Next Man
+10:30 (12) The David Susskind Show
+10:30 (41) The Invaders
+10:45 (7) Local news
+11:15 (7) Movie: The Big Game
+11:30 (41) Sergeant Bilko
+12:00 (3) ~ Movie: The Blancheville Monster
+12:00 (41) Thriller
+12:30 (10) Thriller
+1:00 (41) The 700 Club
+1:15 (7) Ironside
+1:30 (10) Local news
+
+DAY 1977-12-18
+SOURCE Daily Nebraskan, December 15, 1977
+12:00 (3) NFL Football: teams not announced
+12:00 (6,10) NFL Football: Bears vs. Giants
+12:00 (7) Bowling
+12:00 (12) ? Not in the paper’s listing
+12:00 (41) Movie: Tarzan’s Revenge
+1:00 (4,7) NCAA Bowl Review
+1:30 (7) Issues and Answers: Rosalynn Carter
+1:30 (41) Movie: Stowaway
+2:00 (7) Directions
+2:30 (7) Movie: You Can’t Cheat an Honest Man
+2:30 (10) Pop Goes the Country
+2:30 (12) James Michener’s World: Hawaii Revisited
+3:00 (3) ? Not in the paper’s listing
+3:00 (10) In Search Of
+3:30 (10) * Platte Valley College Christmas Concert
+3:30 (12) Grand Generation
+3:30 (41) Movie: Meet Me in St. Louis
+4:00 (6,10) * Festival of Lively Arts for Young People: Henry Winkler Meets William Shakespeare
+4:00 (7) * The Night Before Christmas
+4:00 (12) Firing Line: Asia Policy
+4:30 (7) Let’s Go to the Races
+5:00 (7) Hee Haw
+5:00 (10) CBS Evening News
+5:00 (12) Parent Effectiveness
+5:30 (3) ~ Wild Kingdom
+5:30 (10) Local news
+5:30 (12) The French Chef: Strawberry Souffle
+6:00 (3,5) * The Nutcracker
+6:00 (4,7) The Hardy Boys/Nancy Drew Mysteries
+6:00 (6,10) * The Fat Albert Christmas Special
+6:00 (12) Farm Digest
+6:00 (41) Movie: Sherlock Holmes and the Voice of Terror
+6:30 (6,10) * The Tiny Tree
+6:30 (12) Agri Scope
+7:00 (4,7) The Six Million Dollar Man
+7:00 (6,10) 60 Minutes
+7:00 (12) Evening at Symphony: Messiah
+7:30 (3,5) * The Big Event: Father Knows Best, Home for Christmas
+7:30 (41) Movie: David Copperfield
+8:00 (4,7) ABC Sunday Night Movie: Deliverance
+8:00 (6,10) All in the Family
+8:00 (12) Masterpiece Theatre: I, Claudius
+8:30 (6,10) Alice
+9:00 (3,5) * Dean Martin’s Christmas in California
+9:00 (6,10) The Carol Burnett Show
+9:00 (12) Visions: The Phantom of the Open Hearth
+10:00 (2,3,5,6,7,10) Local news
+10:30 (3,10) The Tom Osborne Show
+10:30 (7) Ironside
+10:30 (12) Dance in America: Choreography by Balanchine [60]
+10:30 (41) The Invaders
+11:00 (10) ? Not in the paper’s listing
+11:30 (3) NBC Late Night Movie: Sherlock Holmes in New York
+11:30 (7) Rediscovery
+11:30 (10) Thriller
+11:30 (41) Insight [30]
+12:00 (7) Viewpoint
+12:30 (7) Kaleidoscope
+12:30 (10) Local news [30]
+1:00 (7) ABC Evening News
+1:15 (7) Local news
+
+DAY 1977-12-19
+6:00 (3,4,5,6,10) Local news
+6:00 (7) Emergency One
+6:00 (12) Japan: The Living Tradition
+6:30 (2,3) The Odd Couple
+6:30 (10) The Muppet Show: George Burns
+6:30 (12) The MacNeil/Lehrer Report
+6:30 (41) The Andy Griffith Show
+7:00 (3,5) * The Bob Hope Christmas Special
+7:00 (4,7) The San Pedro Beach Bums
+7:00 (6,10) Logan’s Run
+7:00 (12) Artists in the Schools
+7:00 (41) The Joker’s Wild
+7:30 (41) Hollywood Connection
+8:00 (3,5) NBC Monday Night Movie: Wilma
+8:00 (4,7) * Liberty Bowl: North Carolina vs. Nebraska
+8:00 (6,10) Maude
+8:00 (12) Grand Generation
+8:00 (41) Movie: Come to the Stable
+8:30 (6,10) The Betty White Show
+8:30 (12) Elizabeth R: The Enterprise of England
+9:00 (10) ? Not in the paper’s listing
+10:00 (2,3,5,6,10) Local news
+10:00 (12) The Dick Cavett Show: Edward Gorey
+10:00 (41) Star Trek: Assignment: Earth
+10:30 (3,5) The Tonight Show: Debbie Reynolds, Kenny Rogers
+10:30 (10) CBS Late Movie: All My Darling Daughters’ Anniversary
+10:30 (12) The Forsyte Saga
+10:45 (7) Local news
+11:00 (41) The Avengers
+11:15 (7) Ironside
+11:30 (12) ABC Captioned News [30]
+12:00 (3,5) Tomorrow: Bette Davis [60]
+12:00 (41) Sergeant Bilko
+12:15 (7) Local news
+12:30 (10) Local news [30]
+12:30 (41) You Bet Your Life
+1:00 (7) Focus
+1:00 (41) Movie: Come to the Stable
+
+DAY 1977-12-20
+6:00 (3,4,5,6,10) Local news
+6:00 (7) Emergency One
+6:00 (12) SUN: Freehand Sketching
+6:30 (2,3) The Odd Couple
+6:30 (6,10) Name That Tune
+6:30 (12) The MacNeil/Lehrer Report
+6:30 (41) The Andy Griffith Show
+7:00 (3,5) The Chuck Barris Variety Hour
+7:00 (4,7) Happy Days
+7:00 (6,10) The Fitzpatricks
+7:00 (12) * Christmastime with Mister Rogers
+7:00 (41) The Joker’s Wild
+7:30 (7) Laverne and Shirley
+7:30 (41) Hollywood Connection
+8:00 (3,5) Laugh-In
+8:00 (4,7) Three’s Company
+8:00 (6,10) M*A*S*H
+8:00 (12) In Performance at Wolf Trap: The Nutcracker
+8:00 (41) Movie: Silent Night, Lonely Night
+8:30 (4,7) Soap
+8:30 (6,10) * GE Theatre: Tell Me My Name
+9:00 (3,5) * NBC Reports: Trouble in Coal Country
+9:00 (4,7) Family
+9:00 (12) * Greenpeace Adventures
+10:00 (3,4,5,6,7,10) Local news
+10:00 (12) The Dick Cavett Show: Julian Jaynes
+10:00 (41) Star Trek: Spectre of the Gun
+10:30 (3,5) The Tonight Show: Sandy Duncan
+10:30 (4,7) Tuesday Movie of the Week: Hey, I’m Alive
+10:30 (10) CBS Late Movie: Norwood, then Kojak
+10:30 (12) Microbes and Men
+11:00 (41) The Avengers
+11:30 (12) ~ ABC Captioned News [30]
+12:00 (3,5) Tomorrow: Songwriters Hall of Fame [60]
+12:00 (41) Sergeant Bilko
+12:10 (7) Ironside
+12:30 (41) You Bet Your Life
+1:00 (10) Local news [30]
+1:00 (41) Movie: Silent Night, Lonely Night
+1:10 (7) Local news
+
+DAY 1977-12-21
+6:00 (3,4,5,6,10) Local news
+6:00 (7) Emergency One
+6:00 (12) SUN: Preparing Children for the 21st Century
+6:30 (3) The Odd Couple
+6:30 (10) Hee Haw
+6:30 (12) The MacNeil/Lehrer Report
+6:30 (41) The Andy Griffith Show
+7:00 (3,5) The Life and Times of Grizzly Adams
+7:00 (4,7) Eight Is Enough
+7:00 (12) * Christmas at Pops
+7:00 (41) The Joker’s Wild
+7:30 (6,10) Szysznyk
+7:30 (41) Hollywood Connection
+8:00 (3,5) Black Sheep Squadron
+8:00 (4,7) Charlie’s Angels: Dude Ranch Story
+8:00 (10) The Lawrence Welk Show
+8:00 (12) Dance in America: Choreography by Balanchine
+8:00 (41) Movie: The Lemon Drop Kid
+9:00 (3,10) The Tom Osborne Show
+9:00 (4,7) Baretta
+9:30 (12) UNL ’77
+10:00 (2,3,4,5,6,7,10) Local news
+10:00 (12) The Dick Cavett Show: Antonia Brico
+10:00 (41) Star Trek: Elaan of Troyius
+10:30 (3,5) The Tonight Show: Carol Channing, Bruce Jenner
+10:30 (4,7) Starsky and Hutch, then Mystery of the Week
+10:30 (10) CBS Late Movie: Hawaii Five-O, then Kojak
+10:30 (12) Firing Line: Asia Policy
+11:00 (41) The Avengers
+11:30 (12) ABC Captioned News [30]
+12:00 (3,5) Tomorrow [60]
+12:00 (41) Sergeant Bilko
+12:30 (10) Local news [30]
+12:30 (41) You Bet Your Life
+1:00 (7) Local news
+1:00 (41) Movie: The Lemon Drop Kid
+
+# ---------------------------------------------------------------
+# December 28, 1977 onward. Only network prime time is known so far.
+# Replace each day with the full Lincoln listing and delete PARTIAL.
+# ---------------------------------------------------------------
+DAY 1977-12-28
+SOURCE Published national listings for this date
+PARTIAL
+7:00 (3,7,10) * Interview With President Carter
+7:00 (12) ~ * Interview With President Carter
+8:00 (3) Black Sheep Squadron: The Hawk Flies on Sunday
+8:00 (7) Charlie’s Angels: Angels in Paradise (rerun)
+8:00 (10) Movie: Tarantulas: The Deadly Cargo
+8:00 (12) ...
+9:00 (3) ~ Police Woman
+10:00 (3,7,10) ...
+
+DAY 1977-12-29
+SOURCE Published national listings for this date
+PARTIAL
+7:00 (3) CHiPs: Pilot (rerun)
+7:00 (7) Welcome Back, Kotter
+7:00 (10) The Waltons: The Hiding Place (rerun)
+7:30 (7) ~ What’s Happening!!
+8:00 (3) James at 15: Mrs. Carson
+8:00 (7) ~ Barney Miller
+8:00 (10) Hawaii Five-O: East Wind, Ill Wind
+8:30 (7) Carter Country: Hail to the Chief (rerun)
+9:00 (3) What Really Happened to the Class of ’65: The Girl Nobody Knew
+9:00 (7) The Redd Foxx Show (rerun)
+9:00 (10) Barnaby Jones: Child of Danger
+10:00 (3,7,10) ...
+
+DAY 1977-12-30
+SOURCE Episode guides and game records for this date
+PARTIAL
+7:00 (3) ~ C.P.O. Sharkey
+7:00 (10) Wonder Woman: The Deadly Toys
+7:30 (3) ~ Chico and the Man
+8:00 (3) ...
+8:00 (7) ~ * Gator Bowl: Pittsburgh vs. Clemson
+8:00 (10) ~ CBS Friday Night Movie
+10:00 (10) ...
+11:00 (7) ~ Local news
+11:30 (7) ...
+
+DAY 1977-12-31
+SOURCE Published national listings for this date
+PARTIAL
+7:00 (3) * King Orange Jamboree Parade
+7:00 (10) The Bob Newhart Show: Ex-Con Job (rerun)
+7:30 (10) We’ve Got Each Other
+8:00 (7) Starsky and Hutch: Starsky’s Lady (rerun)
+8:00 (10) The Jeffersons: Once a Friend (rerun)
+8:30 (3) ~ * Movie: Come Back, Little Sheba
+8:30 (10) The Tony Randall Show (rerun)
+9:00 (7) The Love Boat: Message for Maureen (rerun)
+9:00 (10) Kojak
+10:00 (3,7,10) ...
+
+DAY 1978-01-01
+SOURCE Published national listings and game records for this date
+PARTIAL
+1:00 (3) ~ * AFC Championship: Raiders vs. Broncos
+4:00 (3) ...
+4:00 (10) ~ * NFC Championship: Vikings vs. Cowboys
+8:00 (10) All in the Family (rerun)
+8:30 (10) Alice
+9:00 (10) ...
+
+DAY 1978-01-02
+SOURCE Game records for this date
+PARTIAL
+1:00 (10) ~ * Cotton Bowl: Notre Dame vs. Texas
+4:00 (3) ~ * Rose Bowl: Washington vs. Michigan
+4:00 (10) ...
+7:00 (3) ~ * Orange Bowl: Arkansas vs. Oklahoma
+10:00 (3) ...
+</script>
+<script type="text/plain" id="builtin-videos">
+# UPDATED 2026-12-29.3
+# VIDEO LIBRARY
+#
+# One video per line, with | between the parts:
+#   program | episode or description | date aired | kind | video address, backup address | notes
+#
+# VIDEO ADDRESS   YouTube:           an 11-character id, or just paste the link
+#                 Internet Archive:  ia:ITEM-NAME, or ia:ITEM-NAME/FILE-NAME.mp4 if the item holds several videos,
+#                                    or just paste the archive.org link
+#                 A video file:      a link that ends in .mp4, .m4v or .webm
+#
+# DATE AIRED   1975-12-31, or 1975-12, or 1975. "<1972" means no later than 1972. Leave blank if not known.
+# KIND         news, localnews, sitcom, drama, game, talk, variety, music, soap, kids, sports, movie, public, nebraska
+# NOTES        ads    the upload already has commercials, so the TV adds no breaks
+#              clips  only part of the program survives in this upload
+#              credit NAME  who to thank for the recording
+#              for X; Y   a hand-picked stand-in for those programs when they have no footage of their own
+#              about  a later documentary about the program, not the program itself
+#
+# The TV picks footage by itself: the exact episode first, then another episode of the same program that
+# aired on or before that day, then a substitute of the same kind. It labels each one.
+
+# --- Exact finds and specials ---
+Petrocelli | A Deadly Vow | 1975-12-31 | drama | APGwGQHWK5k |
+Sugar Bowl | Alabama vs. Penn State | 1975-12-31 | sports | Plkj_rHYkYo |
+New Year’s Rockin’ Eve 76 | part 1 | 1975-12-31 | music | SGp5Mdnbx7s |
+New Year’s Rockin’ Eve 76 | part 2 | 1975-12-31 | music | pgKsVYspjR8 |
+Skating Spectacular | Holiday on Ice | 1975-12-31 | sports | MIA5RmTtBrw |
+Match Game | New Year’s Eve episode | 1975-12-31 | game | Br7JUqTy48g |
+Movie | Tarantulas: The Deadly Cargo | 1977-12-28 | movie | 2CwzCZVPA2o, 47z3D7gRTbY, X22Rs4YS6EQ |
+Charlie’s Angels | Angels in Paradise, part 2 of 2 | 1977-09-14 | drama | nw8gjR1mAvc, mmkRptxAqKU, oh055f0VbF4 | for Hawaii Five-O
+Wonder Woman | The Deadly Toys | 1977-12-30 | drama | jPboQ6wWFKw, 3kcBHdAvrws, akkWRwpVdxo |
+Gator Bowl | Pittsburgh vs. Clemson | 1977-12-30 | sports | i-K--arRxFM, wXNQY0m3Fnc |
+The Midnight Special | Heart, “Barracuda” | 1977-12-30 | music | ykvgo0XcKxg | clips
+The Midnight Special | Heart, “Keep Your Love Alive” | 1977-12-30 | music | x1v04k1wldk | clips
+AFC Championship | Raiders vs. Broncos | 1978-01-01 | sports | Ur2JJdlTPBk, Q-km2E-_M-o |
+Orange Bowl | Arkansas vs. Oklahoma | 1978-01-02 | sports | 7tavHyd4tqQ, 8wi4UVGMRc8, k3q1GXTi7a0 |
+Rose Bowl | Washington vs. Michigan | 1978-01-02 | sports | qhTTSyqIuZA, ut2snlzJl10 |
+Cotton Bowl | Notre Dame vs. Texas | 1978-01-02 | sports | 0qV2avFTMwU |
+Interview With President Carter | a different broadcast: address to the nation, November 8, 1977 | 1977-11-08 | news | _5ZqpO0pTM8 | about
+Interview With President Carter | a different broadcast: “Moral Equivalent of War” speech | 1977-04-18 | news | cHi9IcK3Dxw | about
+King Orange Jamboree Parade | not this parade: 1977 Rose Parade, first 27 minutes | 1977-01-01 | variety | ehmT_kDKwDI | about
+
+# --- Network news ---
+CBS Evening News | December 24, 1975 | 1975-12-24 | news | 32slqcaq4ME |
+CBS Evening News | December 25, 1975 | 1975-12-25 | news | pk3v_NSKz10 |
+CBS Evening News | November 30, 1977 | 1977-11-30 | news | rXv9i1Bp6lA |
+CBS Evening News | December 2, 1977 | 1977-12-02 | news | Z7_JDC0Eh5c |
+NBC Nightly News | June 24, 1975 | 1975-06-24 | news | ksFhXFuRblg | ads
+NBC Nightly News | special edition, November 20, 1977 | 1977-11-20 | news | y1ICRPB4VUY |
+NBC Nightly News | October 11, 1977 | 1977-10-11 | news | Y0Tap-BiF9U |
+NBC Nightly News | January 10, 1978 | 1978-01-10 | news | -G-3grVR4CU | ads
+ABC Evening News | January 25, 1976 | 1976-01-25 | news | EvJNXOe4aiI | ads, clips
+ABC Evening News | October 13, 1977 | 1977-10-13 | news | n0rnfRN9dns |
+ABC Evening News | March 31, 1978 | 1978-03-31 | news | UT-lJLyS16c |
+The MacNeil/Lehrer Report | April 19, 1977 | 1977-04-19 | news | 1JkVBTsma5Y |
+
+# --- Local newscasts (add Lincoln and Omaha ones here as you find them) ---
+WHAS Louisville news | 6 p.m., September 10, 1975 | 1975-09-10 | localnews | ia:whas-tv-6pm-news-september-10-1975 | ads
+# WJZ Baltimore newscast tapes from the Internet Archive, played whole with no breaks added
+WJZ Baltimore news | 6 p.m., November 29, 1977 | 1977-11-29 | localnews | ia:WJZ-EYE-001-010 | ads, credit MARMIA (WJZ-TV Collection; CC BY-NC-SA 4.0)
+WJZ Baltimore news | noon and 11 p.m., November 30, 1977 | 1977-11-30 | localnews | ia:WJZ-EYE-001-007 | ads, credit MARMIA (WJZ-TV Collection; CC BY-NC-SA 4.0)
+WJZ Baltimore news | 6 p.m., December 8, 1977 | 1977-12-08 | localnews | ia:WJZ-EYE-002-010 | ads, credit MARMIA (WJZ-TV Collection; CC BY-NC-SA 4.0)
+WJZ Baltimore news | noon and 11 p.m., December 26, 1977 | 1977-12-26 | localnews | ia:WJZ-EYE-003-008 | ads, credit MARMIA (WJZ-TV Collection; CC BY-NC-SA 4.0)
+WJZ Baltimore news | 6 p.m., December 27, 1977 | 1977-12-27 | localnews | ia:WJZ-EYE-003-006 | ads, credit MARMIA (WJZ-TV Collection; CC BY-NC-SA 4.0)
+WJZ Baltimore news | noon and 11 p.m., December 27, 1977 | 1977-12-27 | localnews | ia:WJZ-EYE-003-007 | ads, credit MARMIA (WJZ-TV Collection; CC BY-NC-SA 4.0)
+WJZ Baltimore news | 6 p.m., December 29, 1977 | 1977-12-29 | localnews | ia:WJZ-EYE-003-004 | ads, credit MARMIA (WJZ-TV Collection; CC BY-NC-SA 4.0)
+WJZ Baltimore news | noon and 11 p.m., December 29, 1977 | 1977-12-29 | localnews | ia:WJZ-EYE-003-005 | ads, credit MARMIA (WJZ-TV Collection; CC BY-NC-SA 4.0)
+WJZ Baltimore news | 6 p.m., December 30, 1977 | 1977-12-30 | localnews | ia:WJZ-EYE-003-002 | ads, credit MARMIA (WJZ-TV Collection; CC BY-NC-SA 4.0)
+WJZ Baltimore news | noon and 11 p.m., December 30, 1977 | 1977-12-30 | localnews | ia:WJZ-EYE-003-003 | ads, credit MARMIA (WJZ-TV Collection; CC BY-NC-SA 4.0)
+WJZ Baltimore news | 6 p.m. and 11 p.m., January 1, 1978 | 1978-01-01 | localnews | ia:WJZ-EYE-003-021 | ads, credit MARMIA (WJZ-TV Collection; CC BY-NC-SA 4.0)
+WJZ Baltimore news | 6 p.m., January 2, 1978 | 1978-01-02 | localnews | ia:WJZ-EYE-003-019 | ads, credit MARMIA (WJZ-TV Collection; CC BY-NC-SA 4.0)
+WJZ Baltimore news | noon and 11 p.m., January 2, 1978 | 1978-01-02 | localnews | ia:WJZ-EYE-003-020 | ads, credit MARMIA (WJZ-TV Collection; CC BY-NC-SA 4.0)
+WJZ Baltimore news | noon, January 3, 1978 | 1978-01-03 | localnews | ia:WJZ-EYE-003-018 | ads, credit MARMIA (WJZ-TV Collection; CC BY-NC-SA 4.0)
+WJZ Baltimore news | 11 p.m., January 3, 1978 | 1978-01-03 | localnews | ia:WJZ-EYE-003-017 | ads, credit MARMIA (WJZ-TV Collection; CC BY-NC-SA 4.0)
+WJZ Baltimore news | 6 p.m., first part, January 4, 1978 | 1978-01-04 | localnews | ia:WJZ-EYE-003-015 | ads, credit MARMIA (WJZ-TV Collection; CC BY-NC-SA 4.0)
+WJZ Baltimore news | noon, January 4, 1978 | 1978-01-04 | localnews | ia:WJZ-EYE-003-016 | ads, credit MARMIA (WJZ-TV Collection; CC BY-NC-SA 4.0)
+WJZ Baltimore news | 11 p.m., January 4, 1978 | 1978-01-04 | localnews | ia:WJZ-EYE-003-013 | ads, credit MARMIA (WJZ-TV Collection; CC BY-NC-SA 4.0)
+WJZ Baltimore news | 6 p.m., January 5, 1978 | 1978-01-05 | localnews | ia:WJZ-EYE-004-019 | ads, credit MARMIA (WJZ-TV Collection; CC BY-NC-SA 4.0)
+WJZ Baltimore news | noon, January 5, 1978 | 1978-01-05 | localnews | ia:WJZ-EYE-003-012 | ads, credit MARMIA (WJZ-TV Collection; CC BY-NC-SA 4.0)
+WJZ Baltimore news | 11 p.m., January 5, 1978 | 1978-01-05 | localnews | ia:WJZ-EYE-004-018 | ads, credit MARMIA (WJZ-TV Collection; CC BY-NC-SA 4.0)
+WJZ Baltimore news | 7 p.m. and 11 p.m., January 7, 1978 | 1978-01-07 | localnews | ia:WJZ-EYE-004-017 | ads, credit MARMIA (WJZ-TV Collection; CC BY-NC-SA 4.0)
+WJZ Baltimore news | 6 p.m. and late news, January 8, 1978 | 1978-01-08 | localnews | ia:WJZ-EYE-004-001 | ads, credit MARMIA (WJZ-TV Collection; CC BY-NC-SA 4.0)
+WJZ Baltimore news | 6 p.m., January 9, 1978 | 1978-01-09 | localnews | ia:WJZ-EYE-004-016 | ads, credit MARMIA (WJZ-TV Collection; CC BY-NC-SA 4.0)
+WJZ Baltimore news | 6 p.m., January 10, 1978 | 1978-01-10 | localnews | ia:WJZ-EYE-004-015 | ads, credit MARMIA (WJZ-TV Collection; CC BY-NC-SA 4.0)
+WJZ Baltimore news | noon and 11 p.m., January 11, 1978 | 1978-01-11 | localnews | ia:WJZ-EYE-004-014 | ads, credit MARMIA (WJZ-TV Collection; CC BY-NC-SA 4.0)
+WJZ Baltimore news | noon and 11 p.m., January 12, 1978 | 1978-01-12 | localnews | ia:WJZ-EYE-004-012 | ads, credit MARMIA (WJZ-TV Collection; CC BY-NC-SA 4.0)
+WSB Atlanta news | March 24, 1975 | 1975-03-24 | localnews | o-ZPyqt57mg, WW3ynteUTNU |
+WBBM Chicago news | October 23, 1975 | 1975-10-23 | localnews | fYV23jtEGHc, ia:wbbm-tv-10pm-news-october-23-1975 | ads
+WHO Des Moines news | 1977 | 1977 | localnews | zODKmY7Aj1M, TlO2F7nZjLY |
+TV9 Eyewitness News | February 1977 | 1977-02 | localnews | nozgAuNWFKE |
+WLS Chicago news | April 15, 1977 | 1977-04-15 | localnews | Hq2EIaSBAac |
+WWL New Orleans news | December 22, 1977 | 1977-12-22 | localnews | 5zDVhKBjr3I |
+
+# --- Nebraska ---
+KMTV Omaha tornado footage | May 1975 | 1975-05 | nebraska | EkZtmbAR2CI |
+Nebraska commercials | 1970s | | nebraska | d-tX17w_e4w | ads
+Creature Feature | Dr. San Guinary retrospective, KMTV Omaha | | nebraska | 8gqHSppVA6s, 83WIGYGWSWM | about
+
+# --- Comedies ---
+The Andy Griffith Show | The Big House | <1968 | sitcom | ia:Andy_Griffith_The_Bighouse |
+The Dick Van Dyke Show | Hustling the Hustler | 1962-10-24 | sitcom | ia:TheDickVanDykeShow/The-Dick_Van_Dyke-Show-10-24-62.ia.mp4 |
+The Dick Van Dyke Show | season 2, episode 1 | <1963-06 | sitcom | ia:the.dick.van.dyke.show.s02e04/the.dick.van.dyke.show.s02e01.mp4 |
+The Dick Van Dyke Show | season 2, episode 4 | <1963-06 | sitcom | ia:the.dick.van.dyke.show.s02e04/the.dick.van.dyke.show.s02e04.mp4 |
+The Dick Van Dyke Show | season 2, episode 9 | <1963-06 | sitcom | ia:the.dick.van.dyke.show.s02e04/the.dick.van.dyke.show.s02e09.mp4 |
+The Beverly Hillbillies | Trick or Treat | <1964 | sitcom | ia:Beverly_Hillbillies_Ep06_Trick_Or_Treat |
+The Lucy Show | Lucy Gets Trapped | <1968 | sitcom | ia:TLS_Lucy_Gets_Trapped |
+Grady | Be It Ever So Humble | 1975-12-04 | sitcom | FKFuHdqFSPk, 5cynUFOGQGw |
+Grady | The Driving Force | 1975-12-11 | sitcom | _qcCKncUxA4 | for Carter Country
+Sanford and Son | Grady in charge of the house | <1976 | sitcom | zIShnVNteRQ | clips, for What’s Happening!!
+Sanford and Son | Best of Grady marathon | <1976 | sitcom | l5cDiK5TFKg | for The Redd Foxx Show
+Good Times | The Weekend | 1975-10 | sitcom | nxh38OLLg4s | for Welcome Back, Kotter
+That’s My Mama | season 1 premiere | 1974-09-04 | sitcom | u7Qm4O_4GYM |
+Barney Miller | episode 1 | 1975-01-23 | sitcom | YOfWKUO3i-Y |
+Bewitched | full episode | <1972 | sitcom | N2zQZVUFF14 |
+Sergeant Bilko | Bilko Plays Roulette | 1955 | sitcom | s1Bt2Lwu3Fg | clips
+Sergeant Bilko | Hairpins and Chewing Gum | 1955 | sitcom | hJOB3H87AHs | clips
+Sergeant Bilko | Bilko Eavesdrops | 1955 | sitcom | E2TF5y9Srzs | clips
+Sergeant Bilko | Doberman Tries to Sell a Rifle | 1955 | sitcom | ldtn6uqWbYI | clips
+
+# --- Drama and adventure ---
+The Lone Ranger | Enter the Lone Ranger | <1951 | drama | ia:theloneranger_201705/s01e01_EntertheLoneRanger.mp4 |
+The Lone Ranger | The Lone Ranger Fights On | <1951 | drama | ia:theloneranger_201705/s01e02_TheLoneRangerFightsOn.mp4 |
+Petrocelli | A Fallen Idol | 1975-01 | drama | OMbJpjcHr_I | for What Really Happened to the Class of ’65
+Petrocelli | Once Upon a Victim | 1975-01 | drama | 3uJy5YE2XRA |
+Petrocelli | A Night of Terror | 1975 | drama | rkFkx8JisBE |
+Petrocelli | Death Ride | 1975-09 | drama | twkQ3UsizYg |
+Petrocelli | Five Yards of Trouble | 1975-09 | drama | aQxXldM2Ino |
+Petrocelli | Chain of Command | 1975-10 | drama | NhmGxZTjDTs |
+Petrocelli | Terror on Wheels | 1975-10 | drama | XE98wHYeGdQ | for Ironside
+Petrocelli | Terror by the Book | 1975-11 | drama | cMc5pa-INtM | for The F.B.I.
+Petrocelli | Six Strings of Guilt | <1976-04 | drama | f_a_wykWwYk |
+Petrocelli | Deadly Journey | <1976-04 | drama | WqA8V-2XN-E |
+Barnaby Jones | The Black Art of Dying | <1975 | drama | 8gLKYZ-YH6E |
+Barnaby Jones | Death Leap | <1975 | drama | bvOwrSJjNw0 | for The Rookies
+The Blue Knight | not this series: the 1973 miniseries | 1973-11 | drama | FqwsLJK02qM | about
+Police Woman | season 2, episode 11 | <1976-04 | drama | o2GlqhDhYDw, fTmIa45dG1E | for CHiPs
+Black Sheep Squadron | episode not identified | | drama | af97DgX2y10 |
+The Bold Ones | The New Doctors, season 1 | 1969 | drama | ct8jNBvqCwE |
+The Avengers | The Living Dead | 1967 | drama | 6sHdqb0fOvk |
+
+# --- Game shows ---
+Hollywood Squares | 1975 | 1975 | game | SCA4mUho61E | for Hollywood Connection
+Hollywood Squares | 1975, second episode | 1975 | game | JNRt5mdLmpQ |
+The Price Is Right | July 8, 1975 | 1975-07-08 | game | 1edZf3Hzelo |
+Match Game | January 1977 | 1977-01 | game | -VldQUV3S54 |
+Match Game | March 29, 1977 | 1977-03-29 | game | Voxc9Cc5tcQ |
+Match Game | April 20, 1977 | 1977-04-20 | game | LHMwrKd19so |
+Match Game | October 31, 1977 | 1977-10-31 | game | HiVKbobjeKU |
+Match Game | Christmas 1977 | 1977-12 | game | _CNeG6Enp6I |
+Tattletales | with Redd Foxx, 1977 | 1977 | game | tBQWtLeMcOE |
+The Gong Show | 1977 | 1977 | game | HWoWm6qa-mk |
+The $20,000 Pyramid | September 4, 1978 | 1978-09-04 | game | -viWcd6mAV0 |
+The Joker’s Wild | with Jack Barry | | game | COIlTp64PLk, g9RySJI8wHU |
+The Joker’s Wild | December 20, 1979 | 1979-12-20 | game | YseICbLM-3c | ads
+You Bet Your Life | three episodes with Groucho Marx | <1961 | game | e28glNNbWaQ, rWFOe5YpKl4 |
+
+# --- Talk ---
+The Tonight Show | October 3, 1975 | 1975-10-03 | talk | uyh05fMEvfc |
+Tomorrow | with Zacherley | 1975 | talk | miFgtyRL390 |
+Tomorrow | July 1975 | 1975-07 | talk | cGBa390cHrI |
+Tomorrow | February 10, 1976 | 1976-02-10 | talk | UVdiYWWB4Fo, ia:youtube-UVdiYWWB4Fo | ads
+Tomorrow | Monsters and the Movies, June 18, 1976 | 1976-06-18 | talk | c4Pjsw0ELoI | ads
+The Mike Douglas Show | with the Star Wars cast, part 1 | 1977-07 | talk | xPjOm6dd7Io | clips
+The Mike Douglas Show | with the Star Wars cast, part 2 | 1977-07 | talk | NcfhRS9jB3w | clips
+The Mike Douglas Show | September 1977 | 1977-09 | talk | PivHdnyAGcc | clips
+The Dick Cavett Show | Bette Davis | <1975 | talk | 8NCyEFeieRI |
+Firing Line | Margaret Thatcher | 1977-07-25 | public | nO44vzTLa7g | for Wall Street Week
+Firing Line | Is There a Solution for Rhodesia? | 1977-03-09 | public | INO6O9ldZwU | for Washington Week in Review
+
+# --- Variety and music ---
+The Lawrence Welk Show | The Roaring Twenties | 1977-10-01 | variety | v1vRxYRYx4U |
+The Lawrence Welk Show | The Swinging ’30s | 1977-10-08 | variety | YH4mmP0BGAU | ads
+The Lawrence Welk Show | Salute to Mexico | 1977-11-12 | variety | v8oUk7iDNA0 |
+The Lawrence Welk Show | Meet Our Musical Family | 1977-12-10 | variety | lk5it1auDYk, dLO843ABy4g |
+The Lawrence Welk Show | Christmas 1977 | 1977-12-24 | variety | eAryR4xipkA |
+Hee Haw | with Kenny Rogers | 1977 | variety | 42ctK-iNGJc | ads
+Hee Haw | with Charley Pride | 1977 | variety | I3LqxL8PtbU | for Donny and Marie; Pop Goes the Country; That Nashville Music
+Tony Orlando and Dawn | clip, air date not confirmed | | variety | -pWHazzkXBA | clips
+New Year’s Eve with Guy Lombardo | clip, air date not confirmed | | music | aRXkxfdfdPE | clips
+American Bandstand | January 8, 1977 | 1977-01-08 | music | u8mdZE7YjIA |
+Dean Martin Roast | Tony Randall and Jack Klugman | 1973 | variety | HqFK3NtztoE | for The Odd Couple
+
+# --- Soaps ---
+Another World | February 1, 1977 | 1977-02-01 | soap | Wu6IR9sgXkw |
+One Life to Live | May 11, 1977 | 1977-05-11 | soap | 1iEPeld4thg |
+
+# --- Children ---
+The New Three Stooges | The Little Old Bombmaker | <1967 | kids | ia:thenew3stoogestv/s01e01_The_Little_Old_Bombmaker.mp4 | clips, for The Three Stooges
+The New Three Stooges | Safari So Good | <1967 | kids | ia:thenew3stoogestv/s01e05_Safari_So_Good.mp4 | clips, for The Three Stooges
+The New Three Stooges | Movie Scars | <1967 | kids | ia:thenew3stoogestv/s01e13_Movie_Scars.mp4 | clips, for The Three Stooges
+The New Three Stooges | Hold That Line | <1967 | kids | ia:thenew3stoogestv/s01e09_Hold_That_Line.mp4 | clips, for The Three Stooges
+Sesame Street | best of season 7 | 1975 | kids | 3QtKU861FgA |
+Sesame Street | The Count Sees the Rainstorm | 1975 | kids | TgruKkeLswE | clips
+Sesame Street | Rock-a-Bye Monsters | 1975 | kids | tOJ0JpoIM7U | clips
+Sesame Street | Don’t Be Afraid to Make Friends | 1975 | kids | omy9IYBwWhw | clips
+
+The Electric Company | February 12, 1976 | 1976-02-12 | kids | oYJWp6asGLE |
+The Electric Company | February 3, 1977 | 1977-02-03 | kids | KVpEfvqtTWo |
+The Electric Company | January 30, 1976 | 1976-01-30 | kids | DN1_t3fIw78 |
+
+# --- Public television ---
+Evening at Pops | May 1972 | 1972-05 | public | L6EXDYVHQbc | for Dance in America; Evening at Symphony; In Performance at Wolf Trap
+Evening at Pops | P.D.Q. Bach, 1974 | 1974 | public | ayGw-uJwA4E | for Over Easy; Christmas at Pops
+Evening at Pops | The Carpenters, 1974 (audio only) | 1974 | public | V9Ljp5wzC9M |
+Evening at Pops | July 4, 1978 | 1978-07-04 | public | l7hMTZ-GhUg |
+The Ascent of Man | part 1 | 1973 | public | CH7SJf8BnBI | for SUN; Best of Families; Nova; Wild World of Animals
+Billy Graham | sermon from Lubbock, 1975 | 1975 | public | OPVKnrrjTdQ, 8uoXn5EOmbg | for Insight; The 700 Club
+
+# --- Movies ---
+Movie | The Red Pony | 1973 | movie | QShVKKuGfSE, jbic_Wdlbg4 | for The Waltons
+Movie | Mr. & Mrs. Bo Jo Jones | 1971 | movie | sRBNHwQlRQQ, 8AVblteY8sc, j-bYHHMmZ6g | for James at 15
+Movie | Curse of the Fly | 1965 | movie | vdX8UIa-MGk, -ip5SUVn1ls, z3h0NCplis8 |
+
+# ---------------------------------------------------------------
+# COMMERCIALS: ad | date aired | YouTube id | station (optional)
+# Each day uses the closest dates by itself. A station name (ETV, NBC, CBS, ABC, Local) keeps a reel on that channel.
+# ---------------------------------------------------------------
+ad | 1977-12-31 | e8Vh0gTNAPs
+ad | 1977-12-23 | Be0YVWYPhtk
+ad | 1977-12-10 | Gqo5spp4rh0
+ad | 1977 | qP2HlS1PDIg
+ad | 1977 | 9zzRp-jxx0E
+ad | 1977 | aHiHQjfZ5-Y
+ad | 1977 | BGNImBwbG9U
+ad | 1976-12-06 | LQpR_CHHC0A
+ad | 1975-11-03 | boBODlmURWk
+ad | 1975-10-25 | xM2P2v2FyE0
+ad | 1975 | zgwiC4TT9aM
+ad | 1975 | ZfRTdJrhXaw
+ad | 1975 | VUUhtQbRRJM
+ad | 1975 | dViGGz_Ux7s
+ad | 1975 | BPoT7ObzyvU
+ad | 1978-01-10 | a9h4-YprGUw
+ad | 1978-01-12 | JaQ65ni1qIQ
+ad | 1978-01-13 | j-FSIK8zhuM
+ad | 1978-01-14 | 3YKiw6-X24M
+ad | 1978-01-14 | 3NasVuoM71U
+ad | 1978-01-29 | OXDUCkJ9rU8
+ad | | wuoVng_RK-A
+ad | | -5sSO2xfwcw
+ad | | 3MVpB-zsg5o
+ad | | d-tX17w_e4w | ETV
+
+# ---------------------------------------------------------------
+# KINDS: tells the TV what sort of substitute fits a program that has no video yet
+# ---------------------------------------------------------------
+kind | sitcom | Bewitched, The Odd Couple, Brady Bunch, The Lucy Show, The Dick Van Dyke Show, The Beverly Hillbillies, Gilligan’s Island, My Three Sons, The Andy Griffith Show, Adam 12, All in the Family, Welcome Back Kotter, What’s Happening!!, Carter Country, The Partridge Family, The Honeymooners, Tabitha, The Bob Newhart Show, We’ve Got Each Other, Operation Petticoat, The Jeffersons, The Tony Randall Show, Doctor in the House, Alice, Maude, The Betty White Show, Happy Days, Laverne and Shirley, Three’s Company, Soap, M*A*S*H, Eight Is Enough, Szysznyk, C.P.O. Sharkey, Chico and the Man, My Wife Next Door, Monty Python’s Flying Circus
+kind | drama | Emergency One, The Rookies, James at 15, What Really Happened to the Class of ’65, Ironside, The F.B.I., Star Trek, The Rockford Files, Quincy, Baretta, Kojak, The Waltons, Gunsmoke, Wagon Train, The Lone Ranger, The Bionic Woman, The Invaders, Thriller, The Hardy Boys/Nancy Drew Mysteries, The Six Million Dollar Man, The San Pedro Beach Bums, Logan’s Run, The Fitzpatricks, Family, The Life and Times of Grizzly Adams, Starsky and Hutch, CHiPs, Hawaii Five-O, The Love Boat, Marcus Welby, Cannon, The Dick Powell Show
+kind | soap | All My Children, Days of Our Lives, As the World Turns, The Doctors, One Life to Live, Guiding Light, General Hospital, For Richer For Poorer, The Edge of Night
+kind | game | Hollywood Connection, Name That Tune, Tattletales, Let’s Go to the Races
+kind | variety | Donny and Marie, The Redd Foxx Show, The Carol Burnett Show, Laugh-In, The Muppet Show, The Chuck Barris Variety Hour, Sha Na Na, Pop Goes the Country, That Nashville Music, Saturday Night Live
+kind | talk | The David Susskind Show, Over Easy
+kind | kids | The Flintstones, The Three Stooges, Kalamity Kate’s Cartoons, The Electric Company, Tom and Jerry, Mister Rogers, The Mickey Mouse Club, Rebop, In-School Programming
+kind | sports | NFL Football, NBA Basketball, NCAA Bowl Review, Wide World of Sports, CBS Sports Spectacular, Bowling, NFC Championship, Liberty Bowl, The Bob Devaney Show, The Tom Osborne Show, Cornhusker Football Special, National Rodeo Finals
+kind | nebraska | Thursday Magazine, Dateline Nebraska, UNL ’77, Farm Digest, Agri Scope, Grand Generation, Outdoor Nebraska, Hiring Line, Expressions, Platte Valley College Christmas Concert
+kind | news | 60 Minutes, Issues and Answers, NBC Reports, ABC Captioned News
+kind | public | SUN, Nova, Evening at Symphony, Dance in America, Masterpiece Theatre, Best of Families, Washington Week in Review, Wall Street Week, Elizabeth R, The Forsyte Saga, Microbes and Men, Visions, In Performance at Wolf Trap, Lowell Thomas Remembers, Montage, Once Upon a Classic, Insight, Directions, Viewpoint, Kaleidoscope, Rediscovery, Focus, The Answer Is Love, The 700 Club, Parent Effectiveness, The French Chef, James Michener’s World, Artists in the Schools, Japan, Black Perspective on the News, Wild World of Animals, Wild Kingdom, In Search Of, Under the Influence, The Nutcracker
+kind | movie | CBS Late Movie, CBS Friday Night Movie, NBC Monday Night Movie, NBC Saturday Night at the Movies, NBC Late Night Movie, ABC Sunday Night Movie, Tuesday Movie of the Week, GE Theatre, The Big Event, Hallmark Hall of Fame, The House Without a Christmas Tree
+</script>
+<script>
+/* ---------- Settings ---------- */
+// January 2, 2027 plays December 31, 1977, and so on: one fixed shift, so weekdays always match
+const ANCHOR_REAL="2026-12-30",ANCHOR_SHOW="1977-12-28",BEFORE="1975-12-31"; // before the anchor, 1975 plays
+const NOON=720,END=1560,DAWN=120; // minutes; a broadcast day runs from 2:00 a.m. to 2:00 a.m.
+const CHANNELS={3:"NBC",10:"CBS",7:"ABC",12:"ETV",41:"Local"};
+const NAMES=["NBC","CBS","ABC","ETV","Local"];
+const ST={NBC:["KMTV 3","Omaha"],CBS:["KOLN 10","Lincoln"],ABC:["KETV 7","Omaha"],ETV:["KUON 12","Lincoln"]};
+const SHOW=480,BREAK=120; // 8 minutes of show, then 2 of commercials
+const $=id=>document.getElementById(id);
+const esc=s=>s.replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+const store={get(k){try{return JSON.parse(localStorage.getItem(k)||"{}")}catch(e){return {}}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* ---------- Dates ---------- */
+const MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
+const DAYNAMES=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+const num=d=>{const [y,m,n]=d.split("-");return Date.UTC(+y,m-1,+n)/864e5};
+const iso=n=>new Date(n*864e5).toISOString().slice(0,10);
+const weekday=d=>new Date(num(d)*864e5).getUTCDay();
+const niceDate=d=>{const [y,m,n]=d.split("-");return(m?MONTHS[m-1]+" ":"")+(n?+n+", ":"")+y};
+const longDate=d=>DAYNAMES[weekday(d)]+", "+niceDate(d);
+function liveDay(){
+ const d=new Date(Date.now()-DAWN*6e4),real=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+ return real<ANCHOR_REAL?BEFORE:iso(num(ANCHOR_SHOW)+num(real)-num(ANCHOR_REAL));
+}
+const clock=m=>{const h=Math.floor(m/60)%24;return(h%12||12)+":"+String(Math.floor(m)%60).padStart(2,"0")};
+
+/* ---------- Repeatable "random": the same moment always gives the same answer ---------- */
+function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}
+ h^=h>>>15;h=Math.imul(h,2246822507);h^=h>>>13;h=Math.imul(h,3266489909);return(h^h>>>16)>>>0}
+const rnd=s=>hash(s)/4294967296;
+const shuffled=(a,seed)=>a.map((x,i)=>[rnd(seed+"/"+i),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+
+/* ---------- Where a video lives: YouTube, the Internet Archive, or a direct video file ---------- */
+function address(t){ // accepts a YouTube id or link, ia:NAME, ia:NAME/FILE, an archive.org link, or a link to a video file
+ let m;
+ if(/^[\w-]{11}$/.test(t))return t;
+ if(m=t.match(/^https?:\/\/(?:www\.|m\.)?(?:youtube\.com\/(?:watch\?(?:\S*&)?v=|live\/|embed\/)|youtu\.be\/)([\w-]{11})/))return m[1];
+ if(m=t.match(/^https?:\/\/(?:www\.)?archive\.org\/(?:details|download|embed)\/([^\s?#]+)/))return "ia:"+m[1].replace(/\/$/,"");
+ if(/^ia:[\w.-]+(\/[^\s,|]+)?$/.test(t))return t;
+ if(/^https:\/\/[^\s,|]+\.(mp4|m4v|webm|ogv)(\?\S*)?$/i.test(t))return t;
+ return null;
+}
+const isFile=id=>/^(ia:|https:)/.test(id);
+const watchAt=id=>id.startsWith("ia:")?"https://archive.org/details/"+id.slice(3):id.startsWith("https:")?id:"https://youtu.be/"+id;
+const siteOf=id=>id.startsWith("ia:")?"the Internet Archive":id.startsWith("https:")?"a new tab":"YouTube";
+
+/* ---------- Reading listings.txt and videos.txt ---------- */
+const norm=s=>s.toLowerCase().replace(/&/g," and ").replace(/[’']/g,"").replace(/[^a-z0-9]+/g," ").replace(/\b(the|show)\b/g," ").replace(/\s+/g," ").trim();
+// Newspaper shorthand and ALL CAPS, made readable
+const PAPER={"news":"Local news","nbc news":"NBC Nightly News","cbs news":"CBS Evening News","abc news":"ABC Evening News","tonight":"The Tonight Show","macneil lehrer report":"The MacNeil/Lehrer Report","groucho":"You Bet Your Life"};
+function tidy(t){
+ if(/[A-Z]{3}/.test(t)&&t===t.toUpperCase())t=t.toLowerCase().replace(/(^|[\s("“\/-])([a-z])/g,(m,a,b)=>a+b.toUpperCase()).replace(/\b(Nbc|Cbs|Abc|Pbs|Nfl|Nba|Ncaa|Ptl|Unl)\b/g,x=>x.toUpperCase());
+ return PAPER[norm(t)]||t;
+}
+let problems=[],DAYS={},VIDEOS=[],BYID={},ADS=[],KINDS={};
+function readListings(text){
+ const days={};let cur=[],ch=null,prev=null,mode="",lastT={};
+ text.split(/\r?\n/).forEach((raw,i)=>{
+  const line=raw.trim();if(!line||line[0]==="#")return;
+  const bad=why=>problems.push("listings.txt line "+(i+1)+": "+why+" — “"+line.slice(0,60)+"”");
+  let m;
+  if(m=line.match(/^DAY\s+(.+)$/i)){
+   cur=[];ch=null;prev=null;mode="";lastT={};
+   m[1].split(/[,\s]+/).filter(Boolean).forEach(d=>{
+    if(!/^\d{4}-\d\d-\d\d$/.test(d)||iso(num(d))!==d){bad("the date should look like 1978-01-04");return}
+    cur.push(days[d]=days[d]||{date:d,source:"",partial:false,rows:{}});
+   });return}
+  if(!cur.length){bad("put a DAY line first");return}
+  if(m=line.match(/^SOURCE\s+(.+)$/i)){cur.forEach(d=>d.source=m[1]);return}
+  if(/^PARTIAL$/i.test(line)){cur.forEach(d=>d.partial=true);return}
+  if(/^(MORNING|AFTERNOON|EVENING)$/i.test(line)){mode=line.toUpperCase();prev=null;lastT={};return}
+  if(m=NAMES.find(n=>n.toLowerCase()===line.toLowerCase())){ch=m;prev=null;return}
+  m=line.match(/^(\d{1,2}):(\d\d)\s*([ap])?\.?m?\.?\s+(?:\(([\d,\s]+)\)\s*)*(.*)$/i);
+  if(!m){bad("this should start with a time, like 7:00");return}
+  const lead=line.match(/^\S+\s*(?:[ap]\.?m\.?\s*)?((?:\([\d,\s]+\)\s*)*)/i)[1],nums=lead.split(/[^\d]+/).filter(Boolean);
+  const chans=m[4]?[...new Set(nums.map(n=>CHANNELS[+n]).filter(Boolean))]:ch?[ch]:null;
+  if(!chans){bad("no channel: add a number in brackets, like (10), or a heading such as CBS");return}
+  const h=m[1]%12*60+ +m[2],ap=(m[3]||"").toLowerCase(),before=m[4]?prev:lastT[ch]??null;
+  let t=ap==="a"?h:ap==="p"?h+720:mode==="MORNING"&&before===null?h:mode==="MORNING"?h:h+720;
+  if(before!==null&&t<before)t+=720;
+  if(ap&&before!==null&&t<before)t+=720;
+  if(+m[1]>12||+m[2]>59||t>=END+240){bad("check the time");return}
+  prev=t;if(!m[4])lastT[ch]=t;
+  if(!chans.length)return; // a station this TV does not carry
+  let rest=m[5].trim(),over=null,len=0,status="verified",once=false,x;
+  if(x=rest.match(/\s+>\s*(\S+(?:\s+\+\s+\S+)*)\s*$/)){over=x[1].split(/\s+\+\s+/).map(address);if(over.includes(null)){bad("one of the videos after > is not an address I know");over=over.filter(Boolean)}rest=rest.slice(0,x.index)}
+  if(x=rest.match(/\s*\[(\d+)\]\s*$/)){len=+x[1];rest=rest.slice(0,x.index)}
+  while(x=rest.match(/^([~?*])\s*/)){if(x[1]==="~")status="estimated";else if(x[1]==="?")status="unknown";else once=true;rest=rest.slice(x[0].length)}
+  if(!rest){bad("the program name is missing");return}
+  rest=tidy(rest);
+  cur.forEach(d=>chans.forEach(c=>(d.rows[c]=d.rows[c]||[]).push({s:t,title:rest,status,once,len,over,more:rest==="..."})));
+ });
+ Object.values(days).forEach(d=>Object.values(d.rows).forEach(r=>{
+  r.sort((a,b)=>a.s-b.s);
+  for(let i=r.length-1;i>0;i--)if(r[i].s===r[i-1].s){if(!r[i].more&&!r[i-1].more)problems.push(d.date+": two programs at "+clock(r[i].s)+" on one channel, “"+r[i-1].title+"” and “"+r[i].title+"”. Only the first is used.");r.splice(i,1)}
+ }));
+ return days;
+}
+function readVideos(text){
+ const vids=[],ads=[],kinds={};
+ text.split(/\r?\n/).forEach((raw,i)=>{
+  const line=raw.trim();if(!line||line[0]==="#")return;
+  const p=line.split("|").map(x=>x.trim()),bad=why=>problems.push("videos.txt line "+(i+1)+": "+why+" — “"+line.slice(0,60)+"”");
+  if(p[0].toLowerCase()==="kind"){(p[2]||"").split(",").forEach(x=>x.trim()&&(kinds[norm(x)]=p[1]));return}
+  const okDate=d=>/^(<?\d{4}(-\d\d){0,2})?$/.test(d||"");
+  if(p[0].toLowerCase()==="ad"){if(!address(p[2]||"")||!okDate(p[1])){bad("check the date and the video address");return}
+   ads.push({date:p[1],id:address(p[2]),ch:p[3]||""});return}
+  const ids=(p[4]||"").split(/[,\s]+/).filter(Boolean).map(address),flags=(p[5]||"").toLowerCase().replace(/\bfor .+$/,"");
+  if(!ids.length||ids.includes(null)){bad("that is not a video address I know (YouTube id, ia:NAME, or a link)");return}
+  if(!okDate(p[2])){bad("check the date aired");return}
+  const v={prog:p[0],ep:p[1],date:p[2],kind:p[3],ids,ads:/\bads\b/.test(flags),clips:/\bclips\b/.test(flags),about:/\babout\b/.test(flags),credit:(((p[5]||"").match(/\bcredit ([^,]+)/i)||["",""])[1]).trim(),for:((p[5]||"").match(/\bfor (.+)$/i)||["",""])[1].split(";").map(norm).filter(Boolean),np:norm(p[0]),ne:norm(p[1])};
+  vids.push(v);
+ });
+ return {vids,ads,kinds};
+}
+function loadText(listings,videos){
+ problems=[];
+ const v=readVideos(videos);VIDEOS=v.vids;ADS=v.ads;KINDS=v.kinds;
+ DAYS=readListings(listings);BYID={};VIDEOS.forEach(x=>x.ids.forEach(id=>BYID[id]=x));
+ dayCache={};
+}
+
+/* ---------- What a program is, and which footage fits ---------- */
+const GUESS=[[/\bnews\b/i,"localnews"],[/football|basketball|baseball|hockey|bowl\b|sports|championship|wrestling|golf/i,"sports"],[/movie|theatre|theater/i,"movie"],[/cartoon|kids|children/i,"kids"],[/concert|music|nashville/i,"variety"]];
+function split(title){const i=title.indexOf(": "),t=title.replace(/\s*\((rerun|captioned)\)/gi,"");return i<0?[t,""]:[t.slice(0,i),t.slice(i+2)]}
+function kindOf(prog,ch,s){
+ const n=norm(prog),v=VIDEOS.find(v=>v.np===n);
+ if(/evening news|nightly news/i.test(prog))return "news";
+ if(n==="local news")return "localnews";
+ if(KINDS[n])return KINDS[n];if(v)return v.kind;
+ const g=GUESS.find(g=>g[0].test(prog));if(g)return g[1];
+ return ch==="ETV"?"public":s<1020?"game":s<1140?"sitcom":s<1320?"drama":"movie";
+}
+const RELATED={news:["localnews"],localnews:["news"],soap:["drama"],kids:["sitcom"],talk:["variety"],nebraska:["public"],public:["public"],music:["variety"],variety:["music"],sports:["nebraska"],game:["sitcom"],sitcom:["game"],drama:["movie"],movie:["drama"]};
+const GUESSLEN={news:26,localnews:26,sitcom:24,game:23,drama:49,movie:95,talk:50,variety:47,soap:42,kids:28,sports:130,public:55,music:45,nebraska:8};
+const TYPICAL=v=>(len[goodId(v)]/60)||(v.clips?6:GUESSLEN[v.kind]||30);
+// latest possible date of a video, or null if not known
+const latest=d=>!d?null:d[0]==="<"?d.slice(1):d;
+const inTime=(d,day)=>{const l=latest(d);return l!==null&&(d[0]==="<"?l<=day.slice(0,l.length+0):l<=day.slice(0,l.length))};
+const gap=(d,day)=>{const l=latest(d);return l?Math.abs(num(day)-num((l+"-07-01").slice(0,10).replace(/^(\d{4}-\d\d)-07$/,"$1-15"))):99999};
+const FOOT={exact:"Exact original broadcast",same:"Same program, another episode",sub:"Substitute footage",none:"No footage available"};
+const SCHED={verified:"Verified original listing",estimated:"Estimated from a nearby listing",unknown:"Unknown"};
+// "Exact" needs proof: the episode or movie title matches the listing, or the program's own air date is this very day
+function footage(v,b,day){
+ const [prog,ep]=split(b.title),np=norm(prog),ne=norm(ep);
+ if(v.about)return "sub";
+ const hit=!!ne&&!!v.ne&&(v.ne===ne||v.ne.startsWith(ne+" ")||ne.startsWith(v.ne+" "));
+ if(v.kind==="movie")return b.kind==="movie"&&hit?"exact":"sub";
+ if(v.np!==np)return "sub";
+ if(hit||(v.date===day&&!(ne&&v.ne&&b.status==="verified"&&!b.once&&!v.clips)))return "exact";
+ return inTime(v.date,day)?"same":"sub";
+}
+function footLabel(v,f,day,b){
+ if(f==="exact")return FOOT.exact+(v.clips?" (clips only)":v.date===day?"":v.kind==="movie"?" (same film)":" (same episode)");
+ if(f==="same")return FOOT.same;
+ if(v.np===norm(split(b.title)[0])&&!v.about&&v.kind!=="movie")return FOOT.sub+(v.date?" (same program, but aired later)":" (same program, air date not known)");
+ if(v.kind==="localnews"&&v.date===day)return FOOT.sub+" (a real newscast from this same date, another city)";
+ return FOOT.sub+(v.date&&!inTime(v.date,day)?" (aired later than this night)":"");
+}
+const label=v=>v.about?v.ep:v.kind==="movie"?v.ep+(v.date?", "+v.date.slice(0,4)+" movie":""):/^\d|^(January|February|March|April|May|June|July|August|September|October|November|December)\b/.test(v.ep)?v.prog+", "+v.ep:v.prog+(v.ep?", "+v.ep:"")+(v.date&&!v.ep.includes(v.date.replace("<","").slice(0,4))?v.date[0]==="<"?"":" ("+v.date.slice(0,4)+")":"");
+let bad={},len=store.get("tv75len");
+const goodId=v=>v.ids.find(id=>!bad[id]);
+function choose(b,day,ch){
+ if(b.foot)return b.foot;
+ const need=(b.e-b.s)*.82,out=[],used=new Set(),seed=day+ch+b.s;let have=0;
+ const add=v=>{if(!v||used.has(v)||!goodId(v))return;used.add(v);out.push({v,f:footage(v,b,day)});have+=TYPICAL(v)};
+ (b.over||[]).forEach(id=>add(BYID[id]));
+ const scored=VIDEOS.map(v=>[footage(v,b,day),v]);
+ if(!out.length||out.every(x=>x.f!=="exact"))scored.filter(x=>x[0]==="exact"&&!used.has(x[1])).reverse().forEach(x=>{if(goodId(x[1])){used.add(x[1]);out.unshift({v:x[1],f:"exact"});have+=TYPICAL(x[1])}});
+ const near=(a,z)=>gap(a[1].date,day)-gap(z[1].date,day);
+ const real=out.length&&out[0].f==="exact";
+ if(!real){
+  // other episodes of the same program, closest first; vary which one leads
+  const same=scored.filter(x=>x[0]==="same"&&!used.has(x[1])).sort(near).slice(0,6).map(x=>x[1]);
+  const order=same.length>2?[...shuffled(same.slice(0,3),seed),...same.slice(3)]:same;
+  for(const v of order){if(have>=need)break;add(v)}
+ }
+ // same program but later or undated
+ const np=norm(split(b.title)[0]);
+ const yearOn=iso(num(day)+366);
+ if(!out.length)VIDEOS.filter(v=>v.np===np&&v.kind!=="movie"&&(!v.date||latest(v.date)<=yearOn)).sort((p,q)=>gap(p.date,day)-gap(q.date,day)).forEach(v=>have<need&&add(v));
+ // hand-picked stand-ins ("for ..." in videos.txt)
+ if(!out.length)VIDEOS.filter(v=>v.for.includes(np)&&(inTime(v.date,day)||!v.date)).forEach(v=>have<need&&add(v));
+ if(b.kind==="localnews"&&!out.length){
+  const word=b.s<960?"noon":b.s<1260?"6 p.m.":"11 p.m.",fit=v=>v.ep.toLowerCase().startsWith(word)?0:v.ep.includes(word)?1:2;
+  const list=VIDEOS.filter(v=>v.kind==="localnews"&&inTime(v.date,day)&&goodId(v)).sort((p,q)=>gap(p.date,day)-gap(q.date,day)||fit(p)-fit(q)),k=NAMES.indexOf(ch)%3;
+  [...list.slice(k),...list.slice(0,k)].forEach(v=>have<need&&add(v));
+ }
+ // substitutes: same kind, aired on or before the day, nearest dates favoured
+ const subs=k=>VIDEOS.filter(v=>v.kind===k&&!used.has(v)&&!v.about&&(inTime(v.date,day)||!v.date&&k==="nebraska")).map(v=>["sub",v]).sort(near).map(x=>x[1]).slice(0,12).reduce((o,v,i,a)=>{const n=/news/.test(k)?4:8;return i%n?o:[...o,...shuffled(a.slice(i,i+n),seed+i)]},[]);
+ const slack=real?20:6; // after a real broadcast, only fill a long gap
+ for(const k of [b.kind,...(RELATED[b.kind]||[])]){
+  if(b.kind==="unknown")break;
+  for(const v of subs(k)){if(have>=need-slack||out.length>=7)break;if(TYPICAL(v)>(need-have)*2.2&&out.length)continue;add(v)}
+  if(out.length&&have>=need*.5)break;
+ }
+ return b.foot=out;
+}
+
+/* ---------- Building a day ---------- */
+let dayCache={};
+const plain=t=>{const [p]=split(t);return/^movie$/i.test(p)?"Movie (title not known)":p};
+function template(day){ // the closest full listing with the same weekday, within five weeks
+ return Object.values(DAYS).filter(d=>!d.partial&&d.date!==day&&weekday(d.date)===weekday(day)&&Math.abs(num(d.date)-num(day))<=35)
+  .sort((a,b)=>Math.abs(num(a.date)-num(day))-Math.abs(num(b.date)-num(day)))[0];
+}
+function toBlocks(rows,stop){
+ return rows.flatMap((r,i)=>{const e=rows[i+1]?rows[i+1].s:stop,end=r.len?Math.min(e,r.s+r.len):e,o=[{...r,e:end}];
+  if(end<e)o.push({s:end,e,title:end>=1380?"Signed off for the night":"Nothing listed",status:r.more?"unknown":r.status,off:true});return o});
+}
+function guessed(day,ch,from,to){
+ const t=template(day),rows=t&&t.rows[ch];
+ if(!rows)return filler(day,ch,from,to);
+ const got=toBlocks(rows,END).map(b=>({...b,s:Math.max(b.s,from),e:Math.min(b.e,to),over:null,cut:b.s<from})).filter(b=>b.e>b.s)
+  .map(b=>b.once?{...b,title:"Regular program not known",was:b.title,status:"unknown"}:{...b,title:b.off?b.title:plain(b.title),status:b.status==="unknown"?"unknown":"estimated"});
+ got.forEach(b=>b.from=t.date);
+ return got.length?(got[0].s>from?[...filler(day,ch,from,got[0].s),...got]:got):filler(day,ch,from,to);
+}
+// Hours with no listing at all: a different period show each hour
+function filler(day,ch,from,to){
+ const out=[];
+ for(let s=from;s<to;s=Math.min(to,(Math.floor(s/60)+1)*60)){
+  const e=Math.min(to,(Math.floor(s/60)+1)*60),k=ch==="ETV"?["public","kids","public"]:["game","sitcom","localnews","game","sitcom","variety"];
+  out.push({s,e,title:"No listing for this hour",status:"unknown",filler:true,kind:k[hash(day+ch+s)%k.length]});
+ }
+ return out;
+}
+function buildDay(day,ch){
+ const key=day+ch;if(dayCache[key])return dayCache[key];
+ const d=DAYS[day],rows=d&&d.rows[ch];let out=[];
+ if(!rows)out=[...filler(day,ch,DAWN,NOON),...guessed(day,ch,NOON,END)];
+ else{
+  const blocks=toBlocks(rows.filter(r=>r.s<END),END),first=blocks[0].s;
+  if(first>DAWN)out.push(...filler(day,ch,DAWN,Math.min(first,NOON)));
+  if(first>NOON)out.push(...guessed(day,ch,NOON,first));
+  blocks.forEach(b=>b.more?out.push(...guessed(day,ch,b.s,b.e)):out.push(b));
+ }
+ out.forEach(b=>{b.ch=ch;b.day=day;if(!b.kind)b.kind=b.was?kindOf(split(b.was)[0],ch,b.s):b.off?"off":kindOf(split(b.title)[0],ch,b.s)});
+ return dayCache[key]=out;
+}
+const blockAt=(day,ch,min)=>buildDay(day,ch).find(b=>b.s<=min&&min<b.e);
+
+/* ---------- Commercials ---------- */
+function closeness(date,day){
+ if(!date)return 99;
+ if(date===day)return 0;
+ if(date.slice(0,7)===day.slice(0,7)&&date.length>4)return 1;
+ const g=day.slice(0,4)-date.slice(0,4);
+ if(g===0&&date.length>4&&Math.abs(day.slice(5,7)-date.slice(5,7))<=3)return 1.5;
+ return g===0?2:g>0?2+g:50-g;
+}
+function adAt(day,ch,n){ // the nth commercial slot of the day on this channel
+ let set=ADS.filter(a=>a.ch===ch&&!bad[a.id]);
+ if(!set.length)set=ADS.filter(a=>!a.ch&&!bad[a.id]);
+ if(!set.length)return null;
+ const ranks=[...new Set(set.map(a=>closeness(a.date,day)))].sort((p,q)=>p-q);
+ const A=shuffled(set.filter(a=>closeness(a.date,day)===ranks[0]),day+ch+"A"),B=ranks[1]<=3?shuffled(set.filter(a=>closeness(a.date,day)===ranks[1]),day+ch+"B"):[];
+ if(B.length&&(n%5===1||n%5===3))return B[(Math.floor(n/5)*2+(n%5===3))%B.length];
+ return A[(B.length?Math.floor(n/5)*3+[0,0,1,1,2][n%5]:n)%A.length];
+}
+// Which commercial is on "into" seconds after a break began. abs is when the break began.
+function adPlan(day,ch,abs,into,length){
+ let n=Math.floor(abs/300)+hash(ch)%50,left=into,room=length;
+ for(let i=0;i<8;i++,n++){
+  const a=adAt(day,ch,n);if(!a)return null;
+  const L=len[a.id],start=L>room*1.5?Math.floor(rnd(day+ch+abs+"/"+i)*(L-room-5)):0;
+  if(!L||left<L-start)return {type:"ad",id:a.id,pos:start+left,key:"ad"+abs+"/"+i+a.id,ad:a};
+  left-=L-start;room-=L-start;
+ }
+ return null;
+}
+
+/* ---------- What is on right now: worked out only from the clock ---------- */
+let breaksOff=store.get("tv75ads");
+const hasAds=v=>breaksOff[v.ids[0]]??v.ads;
+function onAir(day,ch,sec){
+ const b=blockAt(day,ch,Math.floor(sec/60));
+ if(!b)return {type:"slide",key:"none",b:null};
+ const late=sec-b.s*60,left=b.e*60-sec,base=b.s*60;
+ if(b.off)return {type:"slide",key:"off"+b.s,b};
+ const items=choose(b,day,ch).filter(x=>goodId(x.v));let t=0;
+ // a program already under way in the listing we copied from
+ for(let i=0;i<items.length;i++){
+  const {v,f}=items[i],id=goodId(v),L=len[id]||Infinity,own=hasAds(v),r=late-t;
+  if(own){if(r<L)return {type:"show",id,pos:r,key:"show"+b.s+id,b,v,f};t+=L}
+  else{
+   const parts=Math.ceil(L/SHOW),n=Math.floor(r/(SHOW+BREAK)),x=r-n*(SHOW+BREAK),whole=L===Infinity?Infinity:L+(parts-1)*BREAK;
+   if(r<whole){
+    if(x<SHOW)return {type:"show",id,pos:n*SHOW+x,key:"show"+b.s+id,b,v,f};
+    const brk=Math.min(BREAK,left+x-SHOW),p=adPlan(day,ch,base+t+n*(SHOW+BREAK)+SHOW,x-SHOW,brk);
+    return {...(p||{type:"slide",key:"brk"+b.s+n}),b,v,f,inBreak:true};
+   }
+   t+=whole;
+  }
+  if(late<t+BREAK&&i<items.length-1){const p=adPlan(day,ch,base+Math.round(t),late-t,BREAK);return {...(p||{type:"slide",key:"gap"+b.s+i}),b,v,f,inBreak:true}}
+  if(i<items.length-1)t+=BREAK;
+ }
+ // Footage is over (or there was none): commercials and a station slide until the next program
+ const r=late-t,n=Math.floor(r/300),x=r-n*300,ended=items.length>0;
+ if(x<30||left<20)return {type:"slide",key:"end"+b.s+n+(left<20),b,ended};
+ return {...(adPlan(day,ch,Math.round(base+t)+n*300+30,x-30,270)||{type:"slide",key:"end"+b.s+n}),b,ended,inBreak:true,filling:true};
+}
+
+/* ---------- The clock ---------- */
+const wall=()=>{const d=new Date(),x=d.getHours()*3600+d.getMinutes()*60+d.getSeconds()+d.getMilliseconds()/1000;return x<DAWN*60?x+86400:x};
+let c="ABC",live=true,base=0,at=0,day=BEFORE,picked=null,on=false,player=null,cur=null,lastSeek=0,ended="",wasOn="";
+const nowSec=()=>live?wall():base+(Date.now()-at)/1000;
+function jump(min){picked=day;live=false;base=min*60;at=Date.now();tick()}
+function keepTime(){
+ if(!live&&nowSec()>=END*60){ // the clock keeps running into the next day
+  if(day===BEFORE){live=true;picked=null}else{const s=nowSec()-86400;picked=iso(num(day)+1);base=s;at=Date.now()}
+ }
+ day=picked||liveDay();
+}
+
+/* ---------- The set ---------- */
+function card(html){if(card.now!==html){card.now=html;$("card").innerHTML=html}$("card").hidden=!html;$("tube").hidden=!!html}
+const sta=()=>c==="Local"?day>"1976"?["Channel 41","Kansas City, on Lincoln cable"]:null:ST[c];
+const T=t=>t==="Local news"&&c!=="ETV"&&sta()?sta()[0]+" local news":t;
+function slide(p){
+ const b=p.b,s=sta(),nx=b&&buildDay(day,c).find(x=>x.s>=b.e);
+ const head=s?"<b class=\"call\">"+s[0]+"</b><br>"+s[1]+"<br>":"";
+ const none=b&&!b.off&&!p.ended?"<br>No footage available for<br>“"+esc(T(b.title))+"”<br>":b&&b.off?"<br>"+esc(b.title)+"<br>":"";
+ return "<p>"+head+none+(nx?"<br>Next at "+clock(nx.s)+"<br>"+esc(nx.filler?"Period programming":T(nx.title)):"")+"</p>";
+}
+const playing=()=>player&&player.getPlayerState?player.getPlayerState():-1;
+function apply(p){
+ if(!on)return;
+ if(p.type==="slide"){card(slide(p));if(!cur||cur.type!=="slide"){player.stopVideo();$("yt").textContent=""}cur=p;return}
+ if(!cur||cur.key!==p.key){
+  card("");cur=p;ended="";$("yt").textContent="";lastSeek=Date.now();
+  player.loadVideoById({videoId:p.id,startSeconds:Math.floor(p.pos)});return;
+ }
+ if(ended===p.key){card(slide({...p,ended:true}));return}
+ card("");
+ // Drifted (paused, buffered, or YouTube played its own ad): rejoin the broadcast
+ if(playing()===1&&Date.now()-lastSeek>20000&&Math.abs(player.getCurrentTime()-p.pos)>12){lastSeek=Date.now();player.seekTo(p.pos,true)}
+}
+function onState(e){
+ if(!cur||cur.type==="slide")return;
+ if(e.data===0){ended=cur.key;tick();return}
+ if(e.data!==1)return;
+ const L=player.getDuration(),d=player.getVideoData&&player.getVideoData();
+ if(d&&d.video_id&&d.video_id!==cur.id)return;
+ $("yt").textContent=cur.type==="show"&&d&&d.title?(isFile(cur.id)?"Internet Archive: ":"YouTube title: ")+d.title:"";
+ if(L&&Math.abs((len[cur.id]||0)-L)>1.5){ // first time we learn how long it runs: work out the right spot
+  len[cur.id]=L;store.set("tv75len",len);
+  const before=cur,p=onAir(day,c,nowSec());
+  if(p.key===before.key){if(Math.abs(p.pos-player.getCurrentTime())>3){lastSeek=Date.now();player.seekTo(p.pos,true)}cur=p}else tick();
+ }
+}
+function onError(){if(cur&&cur.id){bad[cur.id]=Date.now();dayCache={};cur=null;listKey="";tick()}}
+const archive={}; // what we have looked up at the Internet Archive
+const secs=t=>!t?0:String(t).split(":").reduce((a,x)=>a*60+ +x,0);
+async function fileUrl(id){
+ if(!id.startsWith("ia:"))return {url:id,title:decodeURIComponent(id.split("/").pop())};
+ if(archive[id])return archive[id];
+ const [name,...rest]=id.slice(3).split("/"),want=rest.join("/"),base="https://archive.org/download/"+name+"/";
+ let info=null;
+ try{info=await (await fetch("https://archive.org/metadata/"+name)).json()}catch(e){}
+ const files=((info&&info.files)||[]).filter(f=>/\.(mp4|m4v|webm|ogv)$/i.test(f.name));
+ if(info&&info.is_dark||info&&info.files&&!files.length)throw 0;
+ const pick=want?files.find(f=>f.name===decodeURIComponent(want)):files.find(f=>/\.mp4$/i.test(f.name)&&!/512kb/i.test(f.name))||files[0];
+ const file=pick?pick.name:want?decodeURIComponent(want):name+".mp4";
+ return archive[id]={url:base+file.split("/").map(encodeURIComponent).join("/"),title:info&&info.metadata&&info.metadata.title||name,len:pick?secs(pick.length):0};
+}
+function remote(yt){
+ const v=$("vid");let mode="yt",id=null,title="",wait=0,token=0;
+ const quiet=()=>{clearTimeout(wait);token++;if(v.getAttribute("src")){v.pause();v.removeAttribute("src");v.load()}v.hidden=true};
+ v.onplaying=()=>{clearTimeout(wait);if(mode==="file")onState({data:1})};
+ v.onended=()=>{if(mode==="file")onState({data:0})};
+ v.onerror=()=>{if(mode==="file"&&v.getAttribute("src"))onError()};
+ return {
+  loadVideoById(o){
+   quiet();id=o.videoId;
+   if(!isFile(id)){mode="yt";yt.loadVideoById(o);return}
+   mode="file";title="";yt.stopVideo();v.hidden=false;const mine=token,t0=Date.now();
+   wait=setTimeout(()=>{if(mine===token)onError()},45000);
+   fileUrl(id).then(f=>{
+    if(mine!==token)return;
+    title=f.title;if(f.len&&!len[id]){len[id]=f.len;store.set("tv75len",len)}
+    v.src=f.url;v.onloadedmetadata=()=>{if(mine===token){const p=onAir(day,c,nowSec());v.currentTime=Math.min(p.id===id?p.pos:o.startSeconds+(Date.now()-t0)/1000,Math.max(0,v.duration-1))}};
+    v.play().catch(e=>{if(mine===token&&e&&e.name==="NotAllowedError"){v.muted=true;v.play().catch(()=>{})}});
+   }).catch(()=>{if(mine===token)onError()});
+  },
+  stopVideo(){quiet();yt.stopVideo()},
+  seekTo(x){mode==="yt"?yt.seekTo(x,true):v.currentTime=x},
+  getCurrentTime:()=>mode==="yt"?yt.getCurrentTime():v.currentTime,
+  getDuration:()=>mode==="yt"?yt.getDuration():isFinite(v.duration)?v.duration:0,
+  getPlayerState:()=>mode==="yt"?yt.getPlayerState():v.ended?0:v.paused?2:v.readyState<3?3:1,
+  getVideoData:()=>mode==="yt"?yt.getVideoData&&yt.getVideoData():{title,video_id:id},
+  unMute(){yt.unMute();v.muted=false},
+  playVideo(){mode==="yt"?yt.playVideo():v.play().catch(()=>{})},
+  mode:()=>mode};
+}
+function turnOn(){
+ if(!window.YT||!YT.Player){card("<p>Still warming up. Tap again in a moment.</p><button id=\"go\">▶ Turn on</button>");$("go").onclick=turnOn;return}
+ card("");$("vid").load(); // the tap lets this player make sound later
+ const yt=new YT.Player("p",{width:"100%",height:"100%",playerVars:{autoplay:1,playsinline:1},events:{onReady:()=>{player=remote(yt);on=true;cur=null;tick()},
+  onStateChange:e=>{if(player&&player.mode()==="yt")onState(e)},onError:()=>{if(player&&player.mode()==="yt")onError()}}});
+}
+
+/* ---------- The guide ---------- */
+let listKey="",daysKey="";
+const badge=(cls,t)=>`<span class="tag ${cls}">${t}</span>`;
+const SHORT={verified:"✔ Verified listing",estimated:"≈ Estimated listing",unknown:"? Listing unknown"},FSHORT={exact:"✔ Exact broadcast",same:"Same program",sub:"Substitute",none:"No footage"};
+function rowHtml(b){
+ const items=choose(b,b.day,b.ch).filter(x=>goodId(x.v)),f=b.off?null:items[0]?items[0].f:"none";
+ const names=[...new Set(items.slice(0,f==="exact"?0:2).map(x=>label(x.v)))].join(", then ");
+ return clock(b.s)+"  "+esc(T(b.title))+(names?` <span class="rep">(replacement: ${esc(names)})</span>`:"")+"<br>"+badge("s-"+b.status,SHORT[b.status])+(f?" "+badge("f-"+f,FSHORT[f]+(f==="exact"&&items[0].v.clips?" (clips)":"")):"");
+}
+function drawList(b){
+ const k=day+c+Object.keys(bad).length;
+ if(listKey!==k){
+  listKey=k;$("list").innerHTML="";let run=null;
+  buildDay(day,c).forEach(x=>{
+   if(x.filler){if(run===null){run=x.s;add(x,clock(x.s)+(x.s<720?" a.m.":"")+"  No listing: period shows")}return}
+   run=null;add(x,null);
+  });
+ }
+ [...$("list").children].forEach((li,i,a)=>{const on=b&&+li.dataset.s<=b.s&&(!a[i+1]||+a[i+1].dataset.s>b.s);li.firstChild.toggleAttribute("aria-current",!!on);if(on)li.firstChild.setAttribute("aria-current","true")});
+ function add(x,text){
+  const li=document.createElement("li"),btn=document.createElement("button");
+  if(text)btn.textContent=text;else btn.innerHTML=rowHtml(x);
+  li.dataset.s=x.s;btn.onclick=()=>{jump(x.s);scrollTo(0,0)};li.append(btn);$("list").append(li);
+ }
+}
+function drawDays(){
+ const today=liveDay(),k=today+day+Object.keys(DAYS).length;
+ if(document.activeElement===$("day"))return;
+ if(daysKey!==k){
+  daysKey=k;
+  const list=new Set([...Object.keys(DAYS),today,day]);
+  for(let n=num(ANCHOR_SHOW);n<=num("1978-01-07");n++)list.add(iso(n));
+  $("day").innerHTML="";
+  [...list].sort().forEach(d=>$("day").append(new Option(longDate(d)+(d===today?" (on now)":DAYS[d]?DAYS[d].partial?" (partly verified)":"":" (estimated)"),d)));
+ }
+ $("day").value=day;
+}
+function draw(p){
+ const b=p.b,sec=nowSec(),min=Math.floor(sec/60),d=DAYS[day],v=p.v;
+ $("clock").textContent=clock(min)+(Math.floor(min/60)%24<12?" a.m.":" p.m.");
+ $("date").textContent=longDate(day)+",";
+ if(document.activeElement!==$("t"))$("t").value=Math.max(min,NOON);
+ [...$("ch").children].forEach(x=>x.setAttribute("aria-pressed",x.textContent===c));
+ $("head").textContent=c+" lineup"+(sta()?": "+sta().join(", "):"");
+ $("name").textContent=b?b.filler?"Period shows (no listing for this hour)":T(b.title):"Off the air";
+ const title=b?b.filler?"No listing":T(b.title):"";
+ $("info").textContent=!b||b.off?"":p.type==="slide"?p.ended||p.v?"Station break until the next program":title+": no footage available":
+  p.type==="ad"?c+", commercial break"+(p.ad.date?" (ads from "+niceDate(p.ad.date.replace("<",""))+")":""):
+  p.f==="exact"?"✔ "+(v.kind==="movie"?"The movie from the original listing":v.date===day?"The original broadcast":"The episode from the original listing"):title+" (replacement: "+label(v)+")";
+ const f=b&&!b.off?p.type==="show"?footLabel(v,p.f,day,b):p.type==="ad"?"Commercials"+(p.filling?p.ended?" until the next program":". "+FOOT.none:""):p.ended||p.v?"Station break":FOOT.none:"";
+ $("acc").innerHTML=b?badge("s-"+b.status,"Schedule: "+SCHED[b.status]+(b.from?" ("+niceDate(b.from)+")":""))+(f?" "+badge("f-"+(p.type==="show"?p.f:"none"),"Footage: "+f):""):"";
+ $("note").textContent=d?"Source: "+d.source+(d.partial?". Hours not listed there are estimated from the closest listing for the same weekday.":"."):template(day)?"No listing for this date yet. Everything is estimated from "+longDate(template(day).date)+".":"No listing for this date yet.";
+ const show=b&&!b.off?choose(b,day,c).filter(x=>goodId(x.v)):[];
+ const out=show.slice(0,3).map(x=>`<a target="_blank" rel="noopener" href="${esc(watchAt(goodId(x.v)))}">Won’t play? Open in ${siteOf(goodId(x.v))}: ${esc(label(x.v))}${x.v.credit?" (courtesy of "+esc(x.v.credit)+")":""}</a>`).join("");
+ if($("out").dataset.h!==out){$("out").dataset.h=out;$("out").innerHTML=out}
+ $("brk").hidden=!v;if(v)$("brk").textContent=hasAds(v)?"This upload has its own ads: no extra breaks. Tap to add breaks":"This upload already has ads: no extra breaks";
+ $("brk").onclick=()=>{if(v){breaksOff[v.ids[0]]=!hasAds(v);store.set("tv75ads",breaksOff);tick()}};
+ $("live").textContent=live&&!picked?"On live time":"Back to live time";
+ $("problems").hidden=!problems.length;
+ if(problems.length)$("problems").textContent="Listings to fix ("+problems.length+"): "+problems.slice(0,5).join("  •  ");
+ drawDays();drawList(b);
+}
+let inBlock="";
+function tick(){
+ keepTime();
+ let p=onAir(day,c,nowSec());
+ // a blocked video gets another chance once the program changes and 15 minutes have passed
+ const bk=day+c+(p.b?p.b.s:"");
+ if(bk!==inBlock){inBlock=bk;const old=Object.keys(bad).filter(id=>bad[id]<Date.now()-9e5);if(old.length){old.forEach(id=>delete bad[id]);dayCache={};listKey="";p=onAir(day,c,nowSec())}}
+ draw(p);
+ if(!on){if(!$("go"))card('<button id="go" style="padding:14px 24px">▶ Turn on</button>');$("go").onclick=turnOn;return}
+ // changing the day or channel always means a fresh tune-in
+ const w=day+c+(live?"L":at);if(w!==wasOn){wasOn=w;cur=null}
+ apply(p);
+}
+NAMES.forEach(n=>{const b=document.createElement("button");b.textContent=n;b.onclick=()=>{c=n;tick()};$("ch").append(b)});
+$("snd").onclick=()=>{if(on){player.unMute();player.playVideo()}};
+$("day").onchange=e=>{const d=e.target.value;e.target.blur();if(live)picked=d===liveDay()?null:d;else{base=nowSec();at=Date.now();picked=d}listKey="";tick()};
+$("t").oninput=e=>{$("clock").textContent=clock(+e.target.value)};
+$("t").onchange=e=>{const v=+e.target.value;e.target.blur();jump(v)};
+$("live").onclick=()=>{live=true;picked=null;tick()};
+loadText($("builtin-listings").textContent,$("builtin-videos").textContent);
+tick();setInterval(tick,1000);
+// The text files next to this page win over the copies built into it, unless they are older (see the UPDATED line)
+const stamp=t=>(t.match(/^# UPDATED (\S+)/m)||["",""])[1];
+Promise.all(["listings.txt","videos.txt"].map(f=>fetch(f+"?"+Math.floor(Date.now()/6e4)).then(r=>r.ok?r.text():Promise.reject()).then(t=>/<html/i.test(t.slice(0,200))||stamp(t)<stamp($("builtin-"+f.replace(".txt","")).textContent)?Promise.reject():t).catch(()=>null)))
+ .then(([l,v])=>{if(l||v){loadText(l||$("builtin-listings").textContent,v||$("builtin-videos").textContent);listKey=daysKey="";tick()}});
+</script></body></html>
